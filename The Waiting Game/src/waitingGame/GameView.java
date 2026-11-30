@@ -267,12 +267,14 @@ public class GameView
         String newScoreInput = String.valueOf(newScore);
 
         boolean addedPatient = false;
-        if (choice.equals("Admit") || choice.equals("PriorityAdmit"))
+        if (choice.equals("Admit"))
         {
-            addedPatient = game.addPatient(
-                game.getCurrentPatient(),
-                game.getCurrentPatient().getCriticality());
-
+            game.addPatient(game.getCurrentPatient(), false);
+            addedPatient = true;
+        }
+        if(choice.equals("PriorityAdmit")) {
+            game.addPatient(game.getCurrentPatient(), true);
+            addedPatient = true;
         }
         refreshView();
         scoreLabel.setText(newScoreInput);
@@ -282,7 +284,7 @@ public class GameView
         {
             displayMessage("Added to waitlist.");
         }
-        else if (choice.equals("Admit") || choice.equals("PriorityAdmit"))
+        else
         {
             displayMessage("Admission rejected.");
         }
