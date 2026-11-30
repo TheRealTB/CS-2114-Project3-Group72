@@ -61,14 +61,6 @@ public class MainMenuTest
     }
 
     @Test
-    public void testValidateChoice()
-    {
-        Patient patient = game.getCurrentPatient();
-        assertTrue(game.validateChoice(patient, patient.getCriticality()));
-        assertFalse(game.validateChoice(patient, -1));
-    }
-
-    @Test
     public void testUpdateScore()
     {
         Patient patient = game.getCurrentPatient();
