@@ -1,0 +1,11 @@
+Things to fix before 4 tmr
+
+priority enqueue logic
+game over logic
+patient treatment logic
+patient display in gui
+patients being removed from queue after time expiry or treatment
+WE NEED SLIDES
+fix/adjust the README
+everyone's writeup
+probably more
