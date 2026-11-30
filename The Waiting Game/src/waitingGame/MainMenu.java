@@ -19,6 +19,8 @@ public class MainMenu
     private HashMap<Patient, Long> admissionTimes =
         new HashMap<Patient, Long>();
 
+    private boolean gameOver;
+
     /**
      * Creates a new MainMenu object.
      */
@@ -28,6 +30,7 @@ public class MainMenu
         queue = new PatientQueue();
         currentPatient = null;
         patientBeingTreated = null;
+        gameOver = false;
 
         generatePatient();
     }
@@ -37,6 +40,8 @@ public class MainMenu
      */
     public void startGame()
     {
+        gameOver = false;
+
         queue = new PatientQueue();
         scoreManager.resetScore();
 
@@ -53,6 +58,11 @@ public class MainMenu
      */
     public Patient generatePatient()
     {
+        if (gameOver)
+        {
+            return null;
+        }
+
         currentPatient = new Patient();
         return currentPatient;
     }
@@ -65,7 +75,7 @@ public class MainMenu
      */
     public void addPatient(Patient patient, boolean p)
     {
-        if (patient == null)
+        if (gameOver || patient == null)
         {
             return;
         }
@@ -79,7 +89,10 @@ public class MainMenu
             queue.enqueue(patient);
         }
 
-        admissionTimes.put(patient, System.currentTimeMillis());
+        admissionTimes.put(
+            patient,
+            System.currentTimeMillis()
+        );
     }
 
     /**
@@ -87,11 +100,8 @@ public class MainMenu
      */
     public void updateScore(Patient patient, String choice)
     {
-        System.out.println("entered updateScore");
-
-        if (patient == null)
+        if (gameOver || patient == null)
         {
-            System.out.println("Patient is null!!");
             return;
         }
 
@@ -105,26 +115,46 @@ public class MainMenu
         {
             scoreManager.subtractPoints(Math.abs(points));
         }
+
+        checkGameOver();
     }
 
     /**
      * Updates the score based on the selected treatment.
+     *
+     * Correct treatment: +500 points.
+     * Incorrect treatment: -200 points.
+     *
+     * The patient finishes treatment either way.
      */
     public void updateTreatmentScore(String selectedTreatment)
     {
-        if (patientBeingTreated == null)
+        if (gameOver || patientBeingTreated == null)
         {
             return;
         }
 
+        Patient treatedPatient = patientBeingTreated;
+
         if (validateTreatment(selectedTreatment))
         {
-            scoreManager.addPoints(200);
+            scoreManager.addPoints(500);
+            System.out.println("Correct treatment! +500 points.");
         }
         else
         {
-            scoreManager.subtractPoints(100);
+            scoreManager.subtractPoints(200);
+            System.out.println("Incorrect treatment! -200 points.");
         }
+
+        // Remove the patient ONLY after a treatment is selected.
+        queue.patientDequeue(treatedPatient);
+        admissionTimes.remove(treatedPatient);
+
+        // Clear the patient being treated.
+        finishTreatment();
+
+        checkGameOver();
     }
 
     /**
@@ -137,7 +167,9 @@ public class MainMenu
             return false;
         }
 
-        return patientBeingTreated.validateTreatment(selectedTreatment);
+        return patientBeingTreated.validateTreatment(
+            selectedTreatment
+        );
     }
 
     /**
@@ -173,12 +205,39 @@ public class MainMenu
     }
 
     /**
+     * Checks whether the score has reached the game-over limit.
+     */
+    private void checkGameOver()
+    {
+        if (scoreManager.getScore() <= -1000)
+        {
+            endGame();
+        }
+    }
+
+    /**
+     * Returns whether the game has ended.
+     */
+    public boolean isGameOver()
+    {
+        return gameOver;
+    }
+
+    /**
      * Ends the game and prints the final score.
      */
     public void endGame()
     {
-        System.out.println(
-            "Final Score: " + scoreManager.getScore());
+        if (!gameOver)
+        {
+            gameOver = true;
+
+            System.out.println("GAME OVER!");
+
+            System.out.println(
+                "Final Score: " + scoreManager.getScore()
+            );
+        }
     }
 
     /**
@@ -186,12 +245,13 @@ public class MainMenu
      */
     public Patient treatNextPatient()
     {
-        patientBeingTreated = queue.patientDequeue();
-
-        if (patientBeingTreated != null)
+        if (gameOver || patientBeingTreated != null)
         {
-            admissionTimes.remove(patientBeingTreated);
+            return null;
         }
+
+        // Peek at the first patient instead of removing them.
+        patientBeingTreated = queue.patientPeek();
 
         return patientBeingTreated;
     }
@@ -212,7 +272,13 @@ public class MainMenu
      */
     public ArrayList<Patient> checkTimeExpired()
     {
-        ArrayList<Patient> toReturn = new ArrayList<Patient>();
+        ArrayList<Patient> toReturn =
+            new ArrayList<Patient>();
+
+        if (gameOver)
+        {
+            return toReturn;
+        }
 
         long currentTime = System.currentTimeMillis();
 
@@ -225,15 +291,20 @@ public class MainMenu
 
             Patient p = entry.getKey();
 
-            long elapsedMillis = currentTime - entry.getValue();
-            long timeLimitMillis = p.getTime() * 1000L;
+            long elapsedMillis =
+                currentTime - entry.getValue();
+
+            long timeLimitMillis =
+                p.getTime() * 1000L;
 
             System.out.printf(
                 "%s %s has %.1f seconds left%n",
                 p.getFirstName(),
                 p.getLastName(),
-                Math.max(0L, timeLimitMillis - elapsedMillis)
-                    / 1000.0
+                Math.max(
+                    0L,
+                    timeLimitMillis - elapsedMillis
+                ) / 1000.0
             );
 
             if (elapsedMillis >= timeLimitMillis)

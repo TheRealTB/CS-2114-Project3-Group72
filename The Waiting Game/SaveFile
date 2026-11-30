@@ -1,75 +1,75 @@
 5
-FirstName: Maverick
+FirstName: Gabriel
+LastName: Rivera
+Age: 69
+Occupation: Retired Social Worker
+Symptoms: Joint pain and stiffness and reduced mobility
+Illness: Osteoarthritis Flare
+Criticality: 41
+Treatment 1: Joint-friendly activity and clinician-recommended pain management
+Treatment 2: Antiviral medication as the only treatment
+Treatment 3: Emergency lung surgery
+Correct Treatment: Joint-friendly activity and clinician-recommended pain management
+Time: 937
+FirstName: Miles
+LastName: Harris
+Age: 39
+Occupation: Hair Stylist
+Symptoms: Burning urination and frequent urination and pelvic discomfort
+Illness: Urinary Tract Infection
+Criticality: 40
+Treatment 1: Urine assessment and prescribed antibiotics when indicated
+Treatment 2: Inhaled bronchodilators as the only treatment
+Treatment 3: A topical burn cream
+Correct Treatment: Urine assessment and prescribed antibiotics when indicated
+Time: 948
+FirstName: Hudson
 LastName: Gonzalez
-Age: 50
-Occupation: Rancher
-Symptoms: Upper right abdominal pain and nausea and vomiting
-Illness: Gallstones
-Criticality: 62
-Treatment 1: Medical assessment with pain management and possible gallbladder surgery
-Treatment 2: Inhaled asthma medication as the only treatment
-Treatment 3: A topical steroid cream
-Correct Treatment: null
-Time: 762
-FirstName: Sarah
-LastName: Hernandez
-Age: 38
-Occupation: Furniture Mover
-Symptoms: Persistent cough and fever and difficulty breathing
-Illness: Pneumonia
-Criticality: 81
-Treatment 1: Medical assessment and supportive care with antibiotics when bacterial
-Treatment 2: An antihistamine as the only treatment
-Treatment 3: A topical skin cream
-Correct Treatment: null
-Time: 666
-FirstName: Axel
-LastName: Baker
-Age: 81
-Occupation: Retired Professor
-Symptoms: Shortness of breath and swollen ankles and fatigue
-Illness: Heart Failure
-Criticality: 73
-Treatment 1: Medical assessment and clinician-directed medication and fluid management
-Treatment 2: Antibiotics as the only treatment
-Treatment 3: A topical skin cream
-Correct Treatment: null
-Time: 702
-FirstName: Ella
-LastName: Richardson
-Age: 31
-Occupation: Veterinary Assistant
-Symptoms: Irregular heartbeat and palpitations and dizziness
-Illness: Atrial Fibrillation
-Criticality: 72
-Treatment 1: Medical assessment with heart-rate or rhythm management and stroke-risk evaluation
-Treatment 2: A topical skin cream as the only treatment
-Treatment 3: Antibiotics as the only treatment
-Correct Treatment: null
-Time: 707
-FirstName: Nora
-LastName: Long
-Age: 62
-Occupation: Retired Police Officer
-Symptoms: Shortness of breath and swollen ankles and fatigue
-Illness: Heart Failure
-Criticality: 80
-Treatment 1: Medical assessment and clinician-directed medication and fluid management
-Treatment 2: Antibiotics as the only treatment
-Treatment 3: A topical skin cream
-Correct Treatment: null
-Time: 670
-FirstName: Levi
-LastName: Coleman
-Age: 82
-Occupation: Retired Surgeon
-Symptoms: Severe fatigue and sore throat and swollen glands
-Illness: Mononucleosis
-Criticality: 46
-Treatment 1: Rest fluids and supportive care with medical guidance
-Treatment 2: Appendix removal surgery
+Age: 61
+Occupation: Construction Manager
+Symptoms: Severe side pain and blood in urine and nausea
+Illness: Kidney Stones
+Criticality: 78
+Treatment 1: Pain control and medical evaluation to determine whether a procedure is needed
+Treatment 2: Antiviral medication as the only treatment
+Treatment 3: A topical antifungal cream
+Correct Treatment: Pain control and medical evaluation to determine whether a procedure is needed
+Time: 679
+FirstName: Brooklyn
+LastName: Campbell
+Age: 52
+Occupation: Truck Driver
+Symptoms: Stomach cramps and diarrhea and nausea
+Illness: Food Poisoning
+Criticality: 49
+Treatment 1: Fluid replacement and supportive care with medical review for severe symptoms
+Treatment 2: A cast and joint immobilization
 Treatment 3: Insulin as the only treatment
-Correct Treatment: null
-Time: 884
+Correct Treatment: Fluid replacement and supportive care with medical review for severe symptoms
+Time: 857
+FirstName: Nathan
+LastName: Harris
+Age: 39
+Occupation: Hair Stylist
+Symptoms: Stomach cramps and diarrhea and nausea
+Illness: Food Poisoning
+Criticality: 49
+Treatment 1: Fluid replacement and supportive care with medical review for severe symptoms
+Treatment 2: A cast and joint immobilization
+Treatment 3: Insulin as the only treatment
+Correct Treatment: Fluid replacement and supportive care with medical review for severe symptoms
+Time: 857
+FirstName: Joshua
+LastName: Russell
+Age: 32
+Occupation: Account Coordinator
+Symptoms: Sore throat and fever and swollen lymph nodes
+Illness: Strep Throat
+Criticality: 35
+Treatment 1: Testing and prescribed antibiotics when strep infection is confirmed
+Treatment 2: Insulin as the only treatment
+Treatment 3: Gallbladder surgery
+Correct Treatment: Testing and prescribed antibiotics when strep infection is confirmed
+Time: 1014
 10
 1000
