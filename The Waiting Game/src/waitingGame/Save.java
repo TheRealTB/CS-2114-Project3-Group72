@@ -3,6 +3,7 @@ package waitingGame;
 import java.util.*;
 import java.io.*;
 
+//DO NOT TOUCH - thanks
 public class Save {
     private static final int items = 4;
     public static Object[] load() {

@@ -1,99 +1,100 @@
-Ava,Thompson,19,College Student,Influenza,Fever and muscle aches and fatigue,42
-Noah,Williams,34,Software Developer,Asthma Exacerbation,Wheezing and chest tightness and shortness of breath,68
-Mia,Johnson,27,Graphic Designer,Migraine,Severe headache and sensitivity to light and nausea,31
-Liam,Brown,58,Bus Driver,Pneumonia,Persistent cough and fever and difficulty breathing,76
-Isabella,Davis,43,Elementary School Teacher,Appendicitis,Lower right abdominal pain and nausea and fever,84
-Ethan,Miller,71,Retired Engineer,Type 2 Diabetes,Excessive thirst and frequent urination and blurred vision,39
-Amelia,Wilson,22,Restaurant Server,Gastroenteritis,Vomiting and diarrhea and stomach cramps,47
-Lucas,Moore,49,Electrician,Kidney Stones,Severe side pain and blood in urine and nausea,73
-Harper,Taylor,31,Veterinary Assistant,Iron Deficiency Anemia,Fatigue and dizziness and pale skin,34
-Mason,Anderson,64,Retired Accountant,Myocardial Infarction,Chest pain and shortness of breath and cold sweats,99
-Evelyn,Thomas,38,Office Manager,Gallstones,Upper right abdominal pain and nausea and vomiting,62
-Logan,Jackson,16,High School Student,Strep Throat,Sore throat and fever and swollen lymph nodes,29
-Abigail,White,53,Postal Worker,Hypertension,Recurring headaches and dizziness and blurred vision,45
-Elijah,Harris,29,Firefighter,Heat Exhaustion,Heavy sweating and weakness and dizziness,57
-Charlotte,Martin,76,Retired Librarian,Osteoarthritis Flare,Joint pain and stiffness and reduced mobility,33
-James,Garcia,41,Chef,Food Poisoning,Stomach cramps and diarrhea and nausea,51
-Ella,Martinez,25,Dental Assistant,Urinary Tract Infection,Burning urination and frequent urination and pelvic discomfort,36
-Benjamin,Robinson,60,Mechanic,COPD Exacerbation,Worsening cough and wheezing and breathlessness,79
-Scarlett,Clark,33,Marketing Specialist,Ectopic Pregnancy,Pelvic pain and vaginal bleeding and dizziness,96
-Henry,Rodriguez,47,Warehouse Supervisor,Pancreatitis,Severe upper abdominal pain and vomiting and fever,86
-Grace,Lewis,12,Middle School Student,Ear Infection,Ear pain and fever and trouble hearing,24
-Alexander,Lee,55,Plumber,Deep Vein Thrombosis,One-sided leg swelling and calf pain and warmth,81
-Chloe,Walker,68,Retired Nurse,Heart Failure,Shortness of breath and swollen ankles and fatigue,77
-Daniel,Hall,36,Paramedic,Sepsis,Fever and confusion and rapid heartbeat,100
-Lily,Allen,21,Barista,Mononucleosis,Severe fatigue and sore throat and swollen glands,43
-Matthew,Young,44,Farmer,Lyme Disease,Bullseye-shaped rash and fever and joint aches,52
-Zoey,Hernandez,30,Photographer,Concussion,Headache and dizziness and confusion,64
-Samuel,King,73,Retired Carpenter,Stroke,Sudden weakness on one side and difficulty speaking and facial drooping,100
-Nora,Wright,26,Research Assistant,Celiac Disease,Bloating and diarrhea and abdominal discomfort,28
-David,Lopez,51,Sales Manager,Peptic Ulcer,Burning stomach pain and nausea and indigestion,48
-Riley,Hill,18,Apprentice Mechanic,Tonsillitis,Swollen tonsils and sore throat and fever,32
-Joseph,Scott,62,Retired Police Officer,Atrial Fibrillation,Irregular heartbeat and palpitations and dizziness,72
-Layla,Green,39,Hair Stylist,Shingles,Painful skin rash and tingling and fever,55
-Owen,Adams,46,Delivery Driver,Herniated Disc,Lower back pain and leg numbness and muscle weakness,61
-Hannah,Baker,57,Pharmacist,Hypothyroidism,Fatigue and sensitivity to cold and constipation,30
-Gabriel,Gonzalez,35,Building Inspector,Appendicitis,Lower right abdominal pain and nausea and fever,88
-Violet,Nelson,14,High School Student,Asthma Exacerbation,Wheezing and chest tightness and shortness of breath,71
-Carter,Carter,66,Retired Banker,Pneumonia,Persistent cough and fever and difficulty breathing,69
-Penelope,Mitchell,28,Fitness Instructor,Migraine,Severe headache and sensitivity to light and nausea,26
-Wyatt,Perez,52,Truck Driver,Kidney Stones,Severe side pain and blood in urine and nausea,78
-Aurora,Roberts,45,Dental Hygienist,Iron Deficiency Anemia,Fatigue and dizziness and pale skin,37
-Jack,Turner,70,Retired Electrician,Myocardial Infarction,Chest pain and shortness of breath and cold sweats,97
-Stella,Phillips,32,Account Coordinator,Gallstones,Upper right abdominal pain and nausea and vomiting,59
-Luke,Campbell,17,High School Student,Strep Throat,Sore throat and fever and swollen lymph nodes,35
-Natalie,Parker,49,Retail Manager,Hypertension,Recurring headaches and dizziness and blurred vision,49
-Julian,Evans,24,Landscaping Worker,Heat Exhaustion,Heavy sweating and weakness and dizziness,62
-Lucy,Edwards,81,Retired Professor,Osteoarthritis Flare,Joint pain and stiffness and reduced mobility,41
-Levi,Collins,37,Line Cook,Food Poisoning,Stomach cramps and diarrhea and nausea,56
-Aria,Stewart,23,Medical Receptionist,Urinary Tract Infection,Burning urination and frequent urination and pelvic discomfort,33
-Isaac,Sanchez,59,Auto Technician,COPD Exacerbation,Worsening cough and wheezing and breathlessness,83
-Ellie,Morris,29,Graduate Student,Ectopic Pregnancy,Pelvic pain and vaginal bleeding and dizziness,94
-Anthony,Rogers,48,Restaurant Owner,Pancreatitis,Severe upper abdominal pain and vomiting and fever,82
-Sarah,Reed,10,Elementary School Student,Ear Infection,Ear pain and fever and trouble hearing,22
-Dylan,Cook,61,Construction Manager,Deep Vein Thrombosis,One-sided leg swelling and calf pain and warmth,85
-Claire,Morgan,74,Retired Teacher,Heart Failure,Shortness of breath and swollen ankles and fatigue,80
-Andrew,Bell,40,Emergency Medical Technician,Sepsis,Fever and confusion and rapid heartbeat,99
-Paisley,Murphy,20,College Student,Mononucleosis,Severe fatigue and sore throat and swollen glands,46
-Christopher,Bailey,50,Rancher,Lyme Disease,Bullseye-shaped rash and fever and joint aches,48
-Bella,Rivera,34,Event Planner,Concussion,Headache and dizziness and confusion,58
-Joshua,Cooper,78,Retired Judge,Stroke,Sudden weakness on one side and difficulty speaking and facial drooping,100
-Savannah,Richardson,31,Lab Technician,Celiac Disease,Bloating and diarrhea and abdominal discomfort,35
-Nathan,Cox,56,Insurance Adjuster,Peptic Ulcer,Burning stomach pain and nausea and indigestion,53
-Audrey,Howard,15,High School Student,Tonsillitis,Swollen tonsils and sore throat and fever,28
-Ryan,Ward,65,Retired Firefighter,Atrial Fibrillation,Irregular heartbeat and palpitations and dizziness,76
-Brooklyn,Torres,42,Cosmetologist,Shingles,Painful skin rash and tingling and fever,58
-Caleb,Peterson,38,Furniture Mover,Herniated Disc,Lower back pain and leg numbness and muscle weakness,66
-Skylar,Gray,60,School Administrator,Hypothyroidism,Fatigue and sensitivity to cold and constipation,32
-Thomas,Ramirez,33,Architect,Appendicitis,Lower right abdominal pain and nausea and fever,79
-Madison,James,26,Graduate Assistant,Asthma Exacerbation,Wheezing and chest tightness and shortness of breath,63
-Charles,Watson,72,Retired Pilot,Pneumonia,Persistent cough and fever and difficulty breathing,81
-Genesis,Brooks,37,Interior Designer,Migraine,Severe headache and sensitivity to light and nausea,39
-Josiah,Kelly,54,School Bus Driver,Kidney Stones,Severe side pain and blood in urine and nausea,69
-Naomi,Sanders,46,Human Resources Specialist,Iron Deficiency Anemia,Fatigue and dizziness and pale skin,42
-Hudson,Price,63,Retired Chef,Myocardial Infarction,Chest pain and shortness of breath and cold sweats,100
-Elena,Bennett,35,Paralegal,Gallstones,Upper right abdominal pain and nausea and vomiting,64
-Aaron,Wood,18,College Student,Strep Throat,Sore throat and fever and swollen lymph nodes,31
-Alice,Barnes,58,Bank Teller,Hypertension,Recurring headaches and dizziness and blurred vision,44
-Adrian,Ross,27,Roofing Worker,Heat Exhaustion,Heavy sweating and weakness and dizziness,54
-Maya,Henderson,79,Retired Musician,Osteoarthritis Flare,Joint pain and stiffness and reduced mobility,37
-Easton,Coleman,42,Sous Chef,Food Poisoning,Stomach cramps and diarrhea and nausea,49
-Leah,Jenkins,30,Dental Receptionist,Urinary Tract Infection,Burning urination and frequent urination and pelvic discomfort,40
-Eli,Perry,67,Retired Machinist,COPD Exacerbation,Worsening cough and wheezing and breathlessness,75
-Ivy,Powell,24,Graduate Student,Ectopic Pregnancy,Pelvic pain and vaginal bleeding and dizziness,98
-Maverick,Long,51,Small Business Owner,Pancreatitis,Severe upper abdominal pain and vomiting and fever,89
-Sadie,Patterson,8,Elementary School Student,Ear Infection,Ear pain and fever and trouble hearing,26
-Nolan,Hughes,57,Building Contractor,Deep Vein Thrombosis,One-sided leg swelling and calf pain and warmth,79
-Delilah,Flores,69,Retired Social Worker,Heart Failure,Shortness of breath and swollen ankles and fatigue,73
-Connor,Washington,45,Firefighter,Sepsis,Fever and confusion and rapid heartbeat,100
-Ruby,Butler,22,College Student,Mononucleosis,Severe fatigue and sore throat and swollen glands,40
-Ezekiel,Simmons,48,Park Ranger,Lyme Disease,Bullseye-shaped rash and fever and joint aches,56
-Quinn,Foster,39,Journalist,Concussion,Headache and dizziness and confusion,67
-Miles,Gonzales,82,Retired Surgeon,Stroke,Sudden weakness on one side and difficulty speaking and facial drooping,99
-Piper,Bryant,34,Research Coordinator,Celiac Disease,Bloating and diarrhea and abdominal discomfort,31
-Axel,Alexander,59,Real Estate Agent,Peptic Ulcer,Burning stomach pain and nausea and indigestion,46
-Emilia,Russell,13,Middle School Student,Tonsillitis,Swollen tonsils and sore throat and fever,34
-Theo,Griffin,71,Retired Detective,Atrial Fibrillation,Irregular heartbeat and palpitations and dizziness,81
-Jade,Diaz,36,Makeup Artist,Shingles,Painful skin rash and tingling and fever,51
-Roman,Hayes,43,Delivery Supervisor,Herniated Disc,Lower back pain and leg numbness and muscle weakness,60
-Sophie,Myers,62,Retired Accountant,Hypothyroidism,Fatigue and sensitivity to cold and constipation,36
+Ava,Thompson,19,College Student,Influenza,Fever and muscle aches and fatigue,42,Rest fluids and clinician-recommended antiviral treatment when appropriate,Antibiotics as the only treatment,Surgery to remove infected tissue
+Noah,Williams,34,Software Developer,Asthma Exacerbation,Wheezing and chest tightness and shortness of breath,68,Inhaled bronchodilator treatment and assessment of breathing,Antibiotics as the only treatment,A cast to immobilize the chest
+Mia,Johnson,27,Graphic Designer,Migraine,Severe headache and sensitivity to light and nausea,31,Clinician-recommended migraine medicine and rest in a quiet environment,Antibiotics for a bacterial infection,Surgery to remove the headache source
+Liam,Brown,58,Bus Driver,Pneumonia,Persistent cough and fever and difficulty breathing,76,Medical assessment and supportive care with antibiotics when bacterial,An antihistamine as the only treatment,A topical skin cream
+Isabella,Davis,43,Elementary School Teacher,Appendicitis,Lower right abdominal pain and nausea and fever,84,Urgent hospital assessment for surgery and supportive care,Antacids alone,A topical antibiotic cream
+Ethan,Miller,71,Retired Engineer,Type 2 Diabetes,Excessive thirst and frequent urination and blurred vision,39,Blood glucose management with lifestyle support and prescribed medication when needed,Antibiotics as the only treatment,Cough medicine as the only treatment
+Amelia,Wilson,22,Restaurant Server,Gastroenteritis,Vomiting and diarrhea and stomach cramps,47,Oral rehydration and supportive care with medical review if severe,A cast and joint immobilization,Surgery to remove the appendix
+Lucas,Moore,49,Electrician,Kidney Stones,Severe side pain and blood in urine and nausea,73,Pain control and medical evaluation to determine whether a procedure is needed,Antiviral medication as the only treatment,A topical antifungal cream
+Harper,Taylor,31,Veterinary Assistant,Iron Deficiency Anemia,Fatigue and dizziness and pale skin,34,Iron replacement and evaluation of the cause of iron deficiency,Bronchodilator inhalers as the only treatment,Emergency appendectomy
+Mason,Anderson,64,Retired Accountant,Myocardial Infarction,Chest pain and shortness of breath and cold sweats,99,Immediate emergency cardiac care and hospital treatment,Routine outpatient observation without urgent assessment,Antibiotics as the only treatment
+Evelyn,Thomas,38,Office Manager,Gallstones,Upper right abdominal pain and nausea and vomiting,62,Medical assessment with pain management and possible gallbladder surgery,Inhaled asthma medication as the only treatment,A topical steroid cream
+Logan,Jackson,16,High School Student,Strep Throat,Sore throat and fever and swollen lymph nodes,29,Testing and prescribed antibiotics when strep infection is confirmed,Insulin as the only treatment,Gallbladder surgery
+Abigail,White,53,Postal Worker,Hypertension,Recurring headaches and dizziness and blurred vision,45,Blood pressure monitoring and clinician-directed lifestyle changes or medication,Antibiotics as the only treatment,A cast to immobilize the legs
+Elijah,Harris,29,Firefighter,Heat Exhaustion,Heavy sweating and weakness and dizziness,57,Move to a cool place and rehydrate with appropriate medical assessment,Antibiotics as the only treatment,Surgery to remove the appendix
+Charlotte,Martin,76,Retired Librarian,Osteoarthritis Flare,Joint pain and stiffness and reduced mobility,33,Joint-friendly activity and clinician-recommended pain management,Antiviral medication as the only treatment,Emergency lung surgery
+James,Garcia,41,Chef,Food Poisoning,Stomach cramps and diarrhea and nausea,51,Fluid replacement and supportive care with medical review for severe symptoms,A cast and joint immobilization,Insulin as the only treatment
+Ella,Martinez,25,Dental Assistant,Urinary Tract Infection,Burning urination and frequent urination and pelvic discomfort,36,Urine assessment and prescribed antibiotics when indicated,Inhaled bronchodilators as the only treatment,A topical burn cream
+Benjamin,Robinson,60,Mechanic,COPD Exacerbation,Worsening cough and wheezing and breathlessness,79,Prompt respiratory assessment and prescribed inhaled treatment,A topical antifungal cream as the only treatment,A routine dental cleaning
+Scarlett,Clark,33,Marketing Specialist,Ectopic Pregnancy,Pelvic pain and vaginal bleeding and dizziness,96,Urgent hospital or specialist assessment and appropriate treatment,Routine prenatal vitamins without further assessment,A topical skin ointment
+Henry,Rodriguez,47,Warehouse Supervisor,Pancreatitis,Severe upper abdominal pain and vomiting and fever,86,Hospital assessment with supportive treatment and monitoring,A cast to immobilize the abdomen,Antihistamines as the only treatment
+Grace,Lewis,12,Middle School Student,Ear Infection,Ear pain and fever and trouble hearing,24,Pain relief and clinical assessment with antibiotics when appropriate,Insulin as the only treatment,Gallbladder removal surgery
+Alexander,Lee,55,Plumber,Deep Vein Thrombosis,One-sided leg swelling and calf pain and warmth,81,Urgent medical assessment and clinician-directed anticoagulant treatment,Massage of the affected leg as the main treatment,A topical antibiotic cream
+Chloe,Walker,68,Retired Nurse,Heart Failure,Shortness of breath and swollen ankles and fatigue,77,Medical assessment and clinician-directed medication and fluid management,Antibiotics as the only treatment,A topical skin cream
+Daniel,Hall,36,Paramedic,Sepsis,Fever and confusion and rapid heartbeat,100,Immediate emergency hospital care and urgent treatment for the underlying infection,Routine follow-up in several weeks,An over-the-counter allergy medicine as the only treatment
+Lily,Allen,21,Barista,Mononucleosis,Severe fatigue and sore throat and swollen glands,43,Rest fluids and supportive care with medical guidance,Appendix removal surgery,Insulin as the only treatment
+Matthew,Young,44,Farmer,Lyme Disease,Bullseye-shaped rash and fever and joint aches,52,Clinical evaluation and prescribed antibiotics when Lyme disease is diagnosed,A cast to immobilize the entire body,Asthma inhalers as the only treatment
+Zoey,Hernandez,30,Photographer,Concussion,Headache and dizziness and confusion,64,Clinical assessment and a guided return to normal activity,Antibiotics as the only treatment,Gallbladder removal surgery
+Samuel,King,73,Retired Carpenter,Stroke,Sudden weakness on one side and difficulty speaking and facial drooping,100,Immediate emergency stroke-team assessment and time-sensitive hospital care,Routine observation at home without urgent assessment,A topical muscle cream as the only treatment
+Nora,Wright,26,Research Assistant,Celiac Disease,Bloating and diarrhea and abdominal discomfort,28,A strict gluten-free diet with clinician or dietitian guidance,Antibiotics as the only treatment,Surgery to remove the appendix
+David,Lopez,51,Sales Manager,Peptic Ulcer,Burning stomach pain and nausea and indigestion,48,Medical evaluation and prescribed acid-reducing treatment with H. pylori treatment if present,Inhaled bronchodilators as the only treatment,A cast to immobilize the stomach
+Riley,Hill,18,Apprentice Mechanic,Tonsillitis,Swollen tonsils and sore throat and fever,32,Supportive care and testing with antibiotics when a bacterial cause is confirmed,Insulin as the only treatment,A topical antifungal foot cream
+Joseph,Scott,62,Retired Police Officer,Atrial Fibrillation,Irregular heartbeat and palpitations and dizziness,72,Medical assessment with heart-rate or rhythm management and stroke-risk evaluation,A topical skin cream as the only treatment,Antibiotics as the only treatment
+Layla,Green,39,Hair Stylist,Shingles,Painful skin rash and tingling and fever,55,Prompt clinical assessment and antiviral treatment when appropriate,A cast to immobilize the affected area,Insulin as the only treatment
+Owen,Adams,46,Delivery Driver,Herniated Disc,Lower back pain and leg numbness and muscle weakness,61,Clinical assessment and guided pain management or physical therapy,Antibiotics as the only treatment,Gallbladder removal surgery
+Hannah,Baker,57,Pharmacist,Hypothyroidism,Fatigue and sensitivity to cold and constipation,30,Thyroid hormone replacement with follow-up blood tests,Antibiotics as the only treatment,Inhaled bronchodilators as the only treatment
+Gabriel,Gonzalez,35,Building Inspector,Appendicitis,Lower right abdominal pain and nausea and fever,88,Urgent hospital assessment for surgery and supportive care,Antacids alone,A topical antibiotic cream
+Violet,Nelson,14,High School Student,Asthma Exacerbation,Wheezing and chest tightness and shortness of breath,71,Inhaled bronchodilator treatment and assessment of breathing,Antibiotics as the only treatment,A cast to immobilize the chest
+Carter,Carter,66,Retired Banker,Pneumonia,Persistent cough and fever and difficulty breathing,69,Medical assessment and supportive care with antibiotics when bacterial,An antihistamine as the only treatment,A topical skin cream
+Penelope,Mitchell,28,Fitness Instructor,Migraine,Severe headache and sensitivity to light and nausea,26,Clinician-recommended migraine medicine and rest in a quiet environment,Antibiotics for a bacterial infection,Surgery to remove the headache source
+Wyatt,Perez,52,Truck Driver,Kidney Stones,Severe side pain and blood in urine and nausea,78,Pain control and medical evaluation to determine whether a procedure is needed,Antiviral medication as the only treatment,A topical antifungal cream
+Aurora,Roberts,45,Dental Hygienist,Iron Deficiency Anemia,Fatigue and dizziness and pale skin,37,Iron replacement and evaluation of the cause of iron deficiency,Bronchodilator inhalers as the only treatment,Emergency appendectomy
+Jack,Turner,70,Retired Electrician,Myocardial Infarction,Chest pain and shortness of breath and cold sweats,97,Immediate emergency cardiac care and hospital treatment,Routine outpatient observation without urgent assessment,Antibiotics as the only treatment
+Stella,Phillips,32,Account Coordinator,Gallstones,Upper right abdominal pain and nausea and vomiting,59,Medical assessment with pain management and possible gallbladder surgery,Inhaled asthma medication as the only treatment,A topical steroid cream
+Luke,Campbell,17,High School Student,Strep Throat,Sore throat and fever and swollen lymph nodes,35,Testing and prescribed antibiotics when strep infection is confirmed,Insulin as the only treatment,Gallbladder surgery
+Natalie,Parker,49,Retail Manager,Hypertension,Recurring headaches and dizziness and blurred vision,49,Blood pressure monitoring and clinician-directed lifestyle changes or medication,Antibiotics as the only treatment,A cast to immobilize the legs
+Julian,Evans,24,Landscaping Worker,Heat Exhaustion,Heavy sweating and weakness and dizziness,62,Move to a cool place and rehydrate with appropriate medical assessment,Antibiotics as the only treatment,Surgery to remove the appendix
+Lucy,Edwards,81,Retired Professor,Osteoarthritis Flare,Joint pain and stiffness and reduced mobility,41,Joint-friendly activity and clinician-recommended pain management,Antiviral medication as the only treatment,Emergency lung surgery
+Levi,Collins,37,Line Cook,Food Poisoning,Stomach cramps and diarrhea and nausea,56,Fluid replacement and supportive care with medical review for severe symptoms,A cast and joint immobilization,Insulin as the only treatment
+Aria,Stewart,23,Medical Receptionist,Urinary Tract Infection,Burning urination and frequent urination and pelvic discomfort,33,Urine assessment and prescribed antibiotics when indicated,Inhaled bronchodilators as the only treatment,A topical burn cream
+Isaac,Sanchez,59,Auto Technician,COPD Exacerbation,Worsening cough and wheezing and breathlessness,83,Prompt respiratory assessment and prescribed inhaled treatment,A topical antifungal cream as the only treatment,A routine dental cleaning
+Ellie,Morris,29,Graduate Student,Ectopic Pregnancy,Pelvic pain and vaginal bleeding and dizziness,94,Urgent hospital or specialist assessment and appropriate treatment,Routine prenatal vitamins without further assessment,A topical skin ointment
+Anthony,Rogers,48,Restaurant Owner,Pancreatitis,Severe upper abdominal pain and vomiting and fever,82,Hospital assessment with supportive treatment and monitoring,A cast to immobilize the abdomen,Antihistamines as the only treatment
+Sarah,Reed,10,Elementary School Student,Ear Infection,Ear pain and fever and trouble hearing,22,Pain relief and clinical assessment with antibiotics when appropriate,Insulin as the only treatment,Gallbladder removal surgery
+Dylan,Cook,61,Construction Manager,Deep Vein Thrombosis,One-sided leg swelling and calf pain and warmth,85,Urgent medical assessment and clinician-directed anticoagulant treatment,Massage of the affected leg as the main treatment,A topical antibiotic cream
+Claire,Morgan,74,Retired Teacher,Heart Failure,Shortness of breath and swollen ankles and fatigue,80,Medical assessment and clinician-directed medication and fluid management,Antibiotics as the only treatment,A topical skin cream
+Andrew,Bell,40,Emergency Medical Technician,Sepsis,Fever and confusion and rapid heartbeat,99,Immediate emergency hospital care and urgent treatment for the underlying infection,Routine follow-up in several weeks,An over-the-counter allergy medicine as the only treatment
+Paisley,Murphy,20,College Student,Mononucleosis,Severe fatigue and sore throat and swollen glands,46,Rest fluids and supportive care with medical guidance,Appendix removal surgery,Insulin as the only treatment
+Christopher,Bailey,50,Rancher,Lyme Disease,Bullseye-shaped rash and fever and joint aches,48,Clinical evaluation and prescribed antibiotics when Lyme disease is diagnosed,A cast to immobilize the entire body,Asthma inhalers as the only treatment
+Bella,Rivera,34,Event Planner,Concussion,Headache and dizziness and confusion,58,Clinical assessment and a guided return to normal activity,Antibiotics as the only treatment,Gallbladder removal surgery
+Joshua,Cooper,78,Retired Judge,Stroke,Sudden weakness on one side and difficulty speaking and facial drooping,100,Immediate emergency stroke-team assessment and time-sensitive hospital care,Routine observation at home without urgent assessment,A topical muscle cream as the only treatment
+Savannah,Richardson,31,Lab Technician,Celiac Disease,Bloating and diarrhea and abdominal discomfort,35,A strict gluten-free diet with clinician or dietitian guidance,Antibiotics as the only treatment,Surgery to remove the appendix
+Nathan,Cox,56,Insurance Adjuster,Peptic Ulcer,Burning stomach pain and nausea and indigestion,53,Medical evaluation and prescribed acid-reducing treatment with H. pylori treatment if present,Inhaled bronchodilators as the only treatment,A cast to immobilize the stomach
+Audrey,Howard,15,High School Student,Tonsillitis,Swollen tonsils and sore throat and fever,28,Supportive care and testing with antibiotics when a bacterial cause is confirmed,Insulin as the only treatment,A topical antifungal foot cream
+Ryan,Ward,65,Retired Firefighter,Atrial Fibrillation,Irregular heartbeat and palpitations and dizziness,76,Medical assessment with heart-rate or rhythm management and stroke-risk evaluation,A topical skin cream as the only treatment,Antibiotics as the only treatment
+Brooklyn,Torres,42,Cosmetologist,Shingles,Painful skin rash and tingling and fever,58,Prompt clinical assessment and antiviral treatment when appropriate,A cast to immobilize the affected area,Insulin as the only treatment
+Caleb,Peterson,38,Furniture Mover,Herniated Disc,Lower back pain and leg numbness and muscle weakness,66,Clinical assessment and guided pain management or physical therapy,Antibiotics as the only treatment,Gallbladder removal surgery
+Skylar,Gray,60,School Administrator,Hypothyroidism,Fatigue and sensitivity to cold and constipation,32,Thyroid hormone replacement with follow-up blood tests,Antibiotics as the only treatment,Inhaled bronchodilators as the only treatment
+Thomas,Ramirez,33,Architect,Appendicitis,Lower right abdominal pain and nausea and fever,79,Urgent hospital assessment for surgery and supportive care,Antacids alone,A topical antibiotic cream
+Madison,James,26,Graduate Assistant,Asthma Exacerbation,Wheezing and chest tightness and shortness of breath,63,Inhaled bronchodilator treatment and assessment of breathing,Antibiotics as the only treatment,A cast to immobilize the chest
+Charles,Watson,72,Retired Pilot,Pneumonia,Persistent cough and fever and difficulty breathing,81,Medical assessment and supportive care with antibiotics when bacterial,An antihistamine as the only treatment,A topical skin cream
+Genesis,Brooks,37,Interior Designer,Migraine,Severe headache and sensitivity to light and nausea,39,Clinician-recommended migraine medicine and rest in a quiet environment,Antibiotics for a bacterial infection,Surgery to remove the headache source
+Josiah,Kelly,54,School Bus Driver,Kidney Stones,Severe side pain and blood in urine and nausea,69,Pain control and medical evaluation to determine whether a procedure is needed,Antiviral medication as the only treatment,A topical antifungal cream
+Naomi,Sanders,46,Human Resources Specialist,Iron Deficiency Anemia,Fatigue and dizziness and pale skin,42,Iron replacement and evaluation of the cause of iron deficiency,Bronchodilator inhalers as the only treatment,Emergency appendectomy
+Hudson,Price,63,Retired Chef,Myocardial Infarction,Chest pain and shortness of breath and cold sweats,100,Immediate emergency cardiac care and hospital treatment,Routine outpatient observation without urgent assessment,Antibiotics as the only treatment
+Elena,Bennett,35,Paralegal,Gallstones,Upper right abdominal pain and nausea and vomiting,64,Medical assessment with pain management and possible gallbladder surgery,Inhaled asthma medication as the only treatment,A topical steroid cream
+Aaron,Wood,18,College Student,Strep Throat,Sore throat and fever and swollen lymph nodes,31,Testing and prescribed antibiotics when strep infection is confirmed,Insulin as the only treatment,Gallbladder surgery
+Alice,Barnes,58,Bank Teller,Hypertension,Recurring headaches and dizziness and blurred vision,44,Blood pressure monitoring and clinician-directed lifestyle changes or medication,Antibiotics as the only treatment,A cast to immobilize the legs
+Adrian,Ross,27,Roofing Worker,Heat Exhaustion,Heavy sweating and weakness and dizziness,54,Move to a cool place and rehydrate with appropriate medical assessment,Antibiotics as the only treatment,Surgery to remove the appendix
+Maya,Henderson,79,Retired Musician,Osteoarthritis Flare,Joint pain and stiffness and reduced mobility,37,Joint-friendly activity and clinician-recommended pain management,Antiviral medication as the only treatment,Emergency lung surgery
+Easton,Coleman,42,Sous Chef,Food Poisoning,Stomach cramps and diarrhea and nausea,49,Fluid replacement and supportive care with medical review for severe symptoms,A cast and joint immobilization,Insulin as the only treatment
+Leah,Jenkins,30,Dental Receptionist,Urinary Tract Infection,Burning urination and frequent urination and pelvic discomfort,40,Urine assessment and prescribed antibiotics when indicated,Inhaled bronchodilators as the only treatment,A topical burn cream
+Eli,Perry,67,Retired Machinist,COPD Exacerbation,Worsening cough and wheezing and breathlessness,75,Prompt respiratory assessment and prescribed inhaled treatment,A topical antifungal cream as the only treatment,A routine dental cleaning
+Ivy,Powell,24,Graduate Student,Ectopic Pregnancy,Pelvic pain and vaginal bleeding and dizziness,98,Urgent hospital or specialist assessment and appropriate treatment,Routine prenatal vitamins without further assessment,A topical skin ointment
+Maverick,Long,51,Small Business Owner,Pancreatitis,Severe upper abdominal pain and vomiting and fever,89,Hospital assessment with supportive treatment and monitoring,A cast to immobilize the abdomen,Antihistamines as the only treatment
+Sadie,Patterson,8,Elementary School Student,Ear Infection,Ear pain and fever and trouble hearing,26,Pain relief and clinical assessment with antibiotics when appropriate,Insulin as the only treatment,Gallbladder removal surgery
+Nolan,Hughes,57,Building Contractor,Deep Vein Thrombosis,One-sided leg swelling and calf pain and warmth,79,Urgent medical assessment and clinician-directed anticoagulant treatment,Massage of the affected leg as the main treatment,A topical antibiotic cream
+Delilah,Flores,69,Retired Social Worker,Heart Failure,Shortness of breath and swollen ankles and fatigue,73,Medical assessment and clinician-directed medication and fluid management,Antibiotics as the only treatment,A topical skin cream
+Connor,Washington,45,Firefighter,Sepsis,Fever and confusion and rapid heartbeat,100,Immediate emergency hospital care and urgent treatment for the underlying infection,Routine follow-up in several weeks,An over-the-counter allergy medicine as the only treatment
+Ruby,Butler,22,College Student,Mononucleosis,Severe fatigue and sore throat and swollen glands,40,Rest fluids and supportive care with medical guidance,Appendix removal surgery,Insulin as the only treatment
+Ezekiel,Simmons,48,Park Ranger,Lyme Disease,Bullseye-shaped rash and fever and joint aches,56,Clinical evaluation and prescribed antibiotics when Lyme disease is diagnosed,A cast to immobilize the entire body,Asthma inhalers as the only treatment
+Quinn,Foster,39,Journalist,Concussion,Headache and dizziness and confusion,67,Clinical assessment and a guided return to normal activity,Antibiotics as the only treatment,Gallbladder removal surgery
+Miles,Gonzales,82,Retired Surgeon,Stroke,Sudden weakness on one side and difficulty speaking and facial drooping,99,Immediate emergency stroke-team assessment and time-sensitive hospital care,Routine observation at home without urgent assessment,A topical muscle cream as the only treatment
+Piper,Bryant,34,Research Coordinator,Celiac Disease,Bloating and diarrhea and abdominal discomfort,31,A strict gluten-free diet with clinician or dietitian guidance,Antibiotics as the only treatment,Surgery to remove the appendix
+Axel,Alexander,59,Real Estate Agent,Peptic Ulcer,Burning stomach pain and nausea and indigestion,46,Medical evaluation and prescribed acid-reducing treatment with H. pylori treatment if present,Inhaled bronchodilators as the only treatment,A cast to immobilize the stomach
+Emilia,Russell,13,Middle School Student,Tonsillitis,Swollen tonsils and sore throat and fever,34,Supportive care and testing with antibiotics when a bacterial cause is confirmed,Insulin as the only treatment,A topical antifungal foot cream
+Theo,Griffin,71,Retired Detective,Atrial Fibrillation,Irregular heartbeat and palpitations and dizziness,81,Medical assessment with heart-rate or rhythm management and stroke-risk evaluation,A topical skin cream as the only treatment,Antibiotics as the only treatment
+Jade,Diaz,36,Makeup Artist,Shingles,Painful skin rash and tingling and fever,51,Prompt clinical assessment and antiviral treatment when appropriate,A cast to immobilize the affected area,Insulin as the only treatment
+Roman,Hayes,43,Delivery Supervisor,Herniated Disc,Lower back pain and leg numbness and muscle weakness,60,Clinical assessment and guided pain management or physical therapy,Antibiotics as the only treatment,Gallbladder removal surgery
+Sophie,Myers,62,Retired Accountant,Hypothyroidism,Fatigue and sensitivity to cold and constipation,36,Thyroid hormone replacement with follow-up blood tests,Antibiotics as the only treatment,Inhaled bronchodilators as the only treatment
+Landon,Ford,29,Civil Engineer,Influenza,Fever and muscle aches and fatigue,38,Rest fluids and clinician-recommended antiviral treatment when appropriate,Antibiotics as the only treatment,Surgery to remove infected tissue

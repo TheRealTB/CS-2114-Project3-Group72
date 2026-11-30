@@ -217,11 +217,13 @@ public class Patient {
         this.symptoms = params[4];
         this.illness = params[5];
         this.criticality = Integer.parseInt(params[6]);
+        
         this.treatment1 = params[7];
         this.treatment2 = params[8];
         this.treatment3 = params[9];
         this.correctTreatment = params[10];
-
         this.time = Integer.parseInt(params[11]);
+
+        
     }
 }
