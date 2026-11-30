@@ -1,51 +1,51 @@
 5
-FirstName: Steven
-LastName: Johnson
-Age: 24
-Occupation: Barista
-Symptoms: Chest tightness
-Illness Stress
-Criticality: 11
-Time: 1809
-FirstName: Sarah
-LastName: Diaz
-Age: 24
-Occupation: Flight Attendant
-Symptoms: Lower back ache
-Illness Back Pain
-Criticality: 24
-Time: 1224
-FirstName: Joseph
-LastName: Lee
-Age: 5
-Occupation: Preschooler
-Symptoms: Leg pain
-Illness Fracture
-Criticality: 86
-Time: 646
-FirstName: Sandra
-LastName: Wade
+FirstName: Alexander
+LastName: White
+Age: 26
+Occupation: Research Assistant
+Symptoms: Severe fatigue and sore throat and swollen glands
+Illness Mononucleosis
+Criticality: 43
+Time: 914
+FirstName: Owen
+LastName: Green
+Age: 44
+Occupation: Farmer
+Symptoms: Sudden weakness on one side and difficulty speaking and facial drooping
+Illness Stroke
+Criticality: 100
+Time: 600
+FirstName: Madison
+LastName: Powell
+Age: 68
+Occupation: Retired Nurse
+Symptoms: One-sided leg swelling and calf pain and warmth
+Illness Deep Vein Thrombosis
+Criticality: 81
+Time: 666
+FirstName: Maverick
+LastName: Adams
+Age: 52
+Occupation: Truck Driver
+Symptoms: Ear pain and fever and trouble hearing
+Illness Ear Infection
+Criticality: 26
+Time: 1176
+FirstName: Delilah
+LastName: Richardson
+Age: 43
+Occupation: Elementary School Teacher
+Symptoms: Sore throat and fever and swollen lymph nodes
+Illness Strep Throat
+Criticality: 35
+Time: 1014
+FirstName: null
+LastName: Griffin
 Age: 48
-Occupation: Real Estate Agent
-Symptoms: Leg pain
-Illness Fracture
-Criticality: 86
-Time: 646
-FirstName: George
-LastName: Ramirez
-Age: 46
-Occupation: Customer Service
-Symptoms: Fever and Cough
-Illness Flu
-Criticality: 56
-Time: 801
-FirstName: Carolyn
-LastName: Wilson
-Age: 41
-Occupation: Financial Advisor
-Symptoms: Fever and Cough
-Illness Flu
-Criticality: 56
-Time: 801
+Occupation: Restaurant Owner
+Symptoms: Burning stomach pain and nausea and indigestion
+Illness Peptic Ulcer
+Criticality: 53
+Time: 824
 10
 1000

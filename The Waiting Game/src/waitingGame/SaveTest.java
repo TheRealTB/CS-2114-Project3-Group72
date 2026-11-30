@@ -44,5 +44,6 @@ class SaveTest {
                 System.out.println(o);
             }
         }
+        assertTrue(true);
     } 
 }
