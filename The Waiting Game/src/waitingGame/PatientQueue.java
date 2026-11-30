@@ -1,151 +1,184 @@
-package waitingGame;
 
-import java.util.ArrayList;
-import java.util.List;
+package waitingGame;
 
 public class PatientQueue
 {
-    // ~ Fields ................................................................
-    private Node<Patient> firstNode;// Anything below the 33 mark wouldn't be
-                                    // put in the queue in the first place, so
-                                    // anything after the firstNode to the 67
-                                    // bucket is someone with a range of 34 to
-                                    // 66, anything above the 67 dummy pointer
-                                    // is someone who is critical
+    private Node<Patient> firstNode;
     private Node<Patient> lastNode;
-    private Node<Patient> dummyNode67Bucket;
     private int size;
 
-    // ~ Constructors ..........................................................
     public PatientQueue()
     {
         firstNode = null;
         lastNode = null;
-        dummyNode67Bucket = new Node<Patient>(null);
         size = 0;
     }
 
-
-    public Patient patientDequeue()// removes from end
+    /**
+     * Adds a patient to the back of the queue.
+     */
+    public void enqueue(Patient patient)
     {
-        if (size == 0)
+        if (patient == null)
         {
-            return null;
-        }
-        size--;
-
-        if (lastNode == null)
-        {
-            Patient toReturn = dummyNode67Bucket.previous.data;
-            if (dummyNode67Bucket.previous == firstNode)
-            {
-                firstNode = null;
-                dummyNode67Bucket.previous = null;
-            }
-            else
-            {
-                Node<Patient> newPrev = dummyNode67Bucket.previous.previous;
-                newPrev.next = dummyNode67Bucket;
-                dummyNode67Bucket.previous = newPrev;
-
-            }
-            return toReturn;
+            return;
         }
 
-        Patient toReturn2 = lastNode.data;
-        if (lastNode.previous == dummyNode67Bucket)
+        Node<Patient> newNode = new Node<Patient>(patient);
+
+        if (isEmpty())
         {
-            lastNode = null;
-            dummyNode67Bucket.next = null;
+            firstNode = newNode;
+            lastNode = newNode;
         }
         else
         {
-            Node<Patient> newLast = lastNode.previous;
-            newLast.next = null;
-            lastNode.previous = null;
-            lastNode = newLast;
-
+            newNode.previous = lastNode;
+            lastNode.next = newNode;
+            lastNode = newNode;
         }
-        return toReturn2;
+
+        size++;
     }
 
-    public void enqueue(Patient toAdd) {
-        Node<Patient> newPatient = new Node<Patient>(toAdd);
-            if (firstNode == null){
-                firstNode = newPatient;
-                newPatient.next = dummyNode67Bucket;
-                newPatient.previous = null;
-                dummyNode67Bucket.previous = firstNode;
+    /**
+     * Adds a patient to the front of the queue.
+     */
+    public void priorityEnqueue(Patient patient)
+    {
+        if (patient == null)
+        {
+            return;
+        }
 
-            }else{
-                Node<Patient> previousFirst = firstNode;
-                newPatient.next = firstNode;
-                previousFirst.previous = newPatient;
-                firstNode = newPatient;
+        Node<Patient> newNode = new Node<Patient>(patient);
+
+        if (isEmpty())
+        {
+            firstNode = newNode;
+            lastNode = newNode;
+        }
+        else
+        {
+            newNode.next = firstNode;
+            firstNode.previous = newNode;
+            firstNode = newNode;
+        }
+
+        size++;
+    }
+
+    /**
+     * Removes and returns the patient at the front.
+     */
+    public Patient patientDequeue()
+    {
+        if (isEmpty())
+        {
+            return null;
+        }
+
+        Node<Patient> removedNode = firstNode;
+
+        firstNode = firstNode.next;
+
+        if (firstNode != null)
+        {
+            firstNode.previous = null;
+        }
+        else
+        {
+            lastNode = null;
+        }
+
+        size--;
+
+        removedNode.next = null;
+        removedNode.previous = null;
+
+        return removedNode.data;
+    }
+
+    /**
+     * Removes a specific patient from the queue.
+     */
+    public boolean patientDequeue(Patient patient)
+    {
+        if (patient == null)
+        {
+            return false;
+        }
+
+        Node<Patient> current = firstNode;
+
+        while (current != null)
+        {
+            if (current.data == patient)
+            {
+                if (current.previous != null)
+                {
+                    current.previous.next = current.next;
+                }
+                else
+                {
+                    firstNode = current.next;
+                }
+
+                if (current.next != null)
+                {
+                    current.next.previous = current.previous;
+                }
+                else
+                {
+                    lastNode = current.previous;
+                }
+
+                current.next = null;
+                current.previous = null;
+
+                size--;
+                return true;
             }
-        size++;
+
+            current = current.next;
+        }
+
+        return false;
     }
     
-    public void priorityEnqueue(Patient toAdd) {
-        Node<Patient> newPatient = new Node<Patient>(toAdd);
-        if (lastNode == null){
-            lastNode = newPatient;
-            newPatient.previous = dummyNode67Bucket;
-            dummyNode67Bucket.next = lastNode;
-        }else{
-            Node<Patient> storeNext = dummyNode67Bucket.next;
-            dummyNode67Bucket.next = newPatient;
-            newPatient.previous = dummyNode67Bucket;
-            newPatient.next = storeNext;
-            storeNext.previous = newPatient;
-        }
-        size++;
-    }
-    
-    public Patient patientPeek(){
-        if (lastNode != null)
+    /**
+     * Returns an array of patients in service order,
+     * from the front to the back of the queue.
+     */
+    public Patient[] getPatientsInServiceOrder()
+    {
+        Patient[] patients = new Patient[size];
+
+        Node<Patient> current = firstNode;
+        int index = 0;
+
+        while (current != null)
         {
-            return lastNode.data; 
+            patients[index] = current.data;
+            current = current.next;
+            index++;
         }
 
-        if (firstNode == null)
-        {
-            return null; 
-        }
-
-        return dummyNode67Bucket.previous.data; 
+        return patients;
     }
 
+    public Patient patientPeek()
+    {
+        return isEmpty() ? null : firstNode.data;
+    }
 
     public boolean isEmpty()
     {
         return size == 0;
     }
 
-
     public int getSize()
     {
         return size;
     }
-    
-    public List<Patient> getPatientsInServiceOrder(){
-        List<Patient> patientList = new ArrayList<>();
-        
-        Node<Patient> current = lastNode;
-        while (current != null && current != dummyNode67Bucket)
-        {
-            patientList.add(current.data);
-            current = current.previous;
-        }
-        current = dummyNode67Bucket.previous;
-        while (current != null)
-        {
-            patientList.add(current.data);
-            current = current.previous;
-        }
-
-        return patientList;
-    }
-    // ~Public Methods ........................................................
-
 }

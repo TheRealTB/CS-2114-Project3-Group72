@@ -69,7 +69,7 @@ public class Save {
     public static void save(PatientQueue q, Patient p, int s, int t) {
         try(BufferedWriter bw = new BufferedWriter(new FileWriter("SaveFile"))){
            bw.write(q.getSize() + "\n");
-           List<Patient> pl = q.getPatientsInServiceOrder();
+           Patient[] pl = q.getPatientsInServiceOrder();
            for(Patient pat:pl) {
                bw.write(pat.toString() + "\n");
            }
