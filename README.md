@@ -1,284 +1,306 @@
+
 # The Waiting Game
 
-**CS 2114 - Project 3: Deliverable 4 — Second Prototype + Tests**  
-**Group 72**
-
+**CS 2114 — Project 3: Deliverable 5 — Final Build & Lightning Demo**  
+**Group 72**  
 **Team Members:** Tyler Berry, Caroline Collier, Megha Dabbeeru, Essan Salem
 
 ## Project Overview
 
-The Waiting Game is an emergency room triage simulation where players make decisions about patient admission and priority based on their symptoms, illness, and criticality.
+The Waiting Game is a Java Swing emergency-room triage simulation where players act as an emergency-room clerk. Players review arriving patients' symptoms and illnesses, then decide whether to deny admission, admit them normally, or admit them as priority patients.
 
-Our project follows a Model-View-Controller (MVC) architecture.
+Players earn or lose points depending on their decisions. Admitted patients enter a waiting queue and can be selected for treatment. Each patient also has a time limit, so players must make decisions before patients leave the waiting room.
 
-- **Model:** Handles patient generation, queue operations, validation, scoring, and saving/loading game information.
-- **View:** Displays the graphical interface, patient information, waiting queue, and score.
-- **Controller:** Connects player actions with the model and coordinates gameplay.
+Our project follows the Model-View-Controller (MVC) architecture:
 
-## How to Run
+- **Model:** `Patient`, `PatientQueue`, `Node`, and `ScoreManager` handle patient information, classification, treatment validation, queue operations, and scoring. `Save` contains saving and loading methods.
+- **View:** `GameView` displays the graphical interface, incoming patients, waiting queue, treatment options, messages, and current score.
+- **Controller:** `MainMenu` connects the GUI to the model and manages game state, patient admission, treatment, and timers.
+
+## How to Compile and Run
 
 ### Running the Game
 
-1. Open the project in Eclipse.
-2. Ensure the `Patient Generator` data file is available in the project's working directory.
-3. Make sure all Java files have consistent package declarations.
-4. Open `GameView.java`.
-5. Right-click the file and select **Run As → Java Application**.
-6. The graphical interface will open, allowing players to make patient admission decisions.
+1. Clone or download the project repository.
+2. Open the project in **Eclipse**.
+3. Make sure the `Patient Generator` data file is located in the project's working directory.
+4. Ensure the Java files are inside the `waitingGame` package.
+5. Open `GameView.java`.
+6. Right-click and select **Run As → Java Application**.
+7. The graphical interface will open, allowing the player to begin making patient admission decisions.
 
-The interface includes buttons for denying admission, admitting patients normally, admitting priority patients, generating another patient, and starting a new game.
+### How to Play
 
-The graphical interface communicates with `MainMenu`, which manages the patient queue, validation, and scoring.
+1. Review the information displayed for the incoming patient.
+2. Choose **Deny Patient**, **Admit Patient**, or **Admit Priority Patient**.
+3. Earn or lose points depending on whether the admission decision was appropriate.
+4. Admitted patients enter the waiting queue.
+5. Select **Treat Next Patient** to begin treating a waiting patient.
+6. Choose one of the three available treatments.
+7. Continue admitting and treating patients while monitoring their remaining time.
+8. The game ends when the player's score reaches the game-over threshold.
 
 ### Running the JUnit Tests
 
-1. Open the project in Eclipse.
-2. Ensure the required JUnit libraries are included in the build path.
-3. Navigate to the `src` folder containing the `waitingGame` package.
-4. Right-click an individual test class.
-5. Select **Run As → JUnit Test**.
-6. Review the JUnit results to identify successful tests, failures, or errors.
+1. Open the project in **Eclipse**.
+2. Make sure the required JUnit libraries are included in the build path.
+3. Navigate to the `waitingGame` package.
+4. Right-click a test class and select **Run As → JUnit Test**.
+5. Review the results in Eclipse's JUnit window.
 
-The current test files include:
+The project includes the following test files:
 
 - `PatientTest.java`
 - `PatientQueueTest.java`
-- `ChoiceValidatorTest.java`
 - `MainMenuTest.java`
 - `SaveTest.java`
+- `ChoiceValidatorTest.java` (from the original validation implementation)
 
-Most tests use JUnit 5, while `MainMenuTest` currently uses JUnit 4.
+Most of our tests use JUnit 5, while `MainMenuTest.java` uses JUnit 4 in the version reviewed.
 
-These tests are designed to evaluate the model independently of the graphical interface.
+These tests allow us to examine different parts of our model independently from the graphical interface.
 
-## Reflection
+## What We Built
 
-### Changes From Deliverable 3
+Our program includes the following features:
 
-For Deliverable 3, our primary focus was creating a functioning model that could operate independently of the graphical interface. We implemented patient generation, queue operations, scoring, and validation while developing the initial structure of our Swing interface.
+- Patient generation using information from the `Patient Generator` data file.
+- Patient classification based on criticality.
+- Three admission decisions: Deny, Admit, and Priority Admit.
+- A linked waiting queue with normal and priority admission.
+- Scoring based on admission decisions.
+- Patient treatment selection and scoring.
+- A timer that tracks how long patients have been waiting.
+- Automatic removal of patients whose time has expired.
+- Game-over functionality based on the player's score.
+- A graphical interface built using Java Swing.
+- Saving and loading methods in `Save.java`.
 
-For Deliverable 4, we focused on connecting the graphical interface to the controller and expanding the functionality available to the player.
+### Model-View-Controller Design
 
-**Changes to the model:**
+Our program separates the responsibilities of the model, view, and controller.
 
-- Continued developing patient generation, classification, and scoring.
-- Added additional patient methods, including `getCriticality()` and `setPatient()`.
-- Added `Save.java` to begin implementing saving and loading game information.
-- Continued using the linked-node `PatientQueue` implementation to manage patients according to their severity.
-- Maintained `ChoiceValidator` as a separate class responsible for checking patient criticality and priority selections.
+**Model:**
 
-**Changes to the controller:**
+- `Patient` stores patient information and handles classification, admission scoring, and treatment validation.
+- `PatientQueue` manages the waiting queue through linked nodes.
+- `Node` provides the structure used by the queue.
+- `ScoreManager` tracks and updates the player's score.
+- `Save` provides methods for saving and loading game information.
 
-- Connected additional gameplay actions to `MainMenu`.
-- Continued using controller methods to manage patient generation, admission, treatment, and scoring.
-- Allowed the graphical interface to retrieve the current patient, waiting queue, and score through the controller.
+**View:**
 
-**Changes to the view:**
+- `GameView` displays the user interface.
+- It contains buttons for admission decisions, treatment choices, and starting a new game.
+- It refreshes the displayed waiting queue, patient details, and score.
+- It uses a Swing timer to request patient expiration checks.
 
-- Expanded `GameView` beyond its initial layout.
-- Added action listeners for patient admission decisions.
-- Connected the New Game button to the controller.
-- Added functionality to generate and display incoming patients.
-- Implemented `refreshView()` to update the displayed waiting queue and score.
-- Added patient selection functionality to display information about patients currently waiting.
+**Controller:**
 
-**Changes to testing:**
+- `MainMenu` connects the graphical interface to the model.
+- It coordinates patient generation, admission, treatment, and scoring.
+- It tracks patient admission times and removes expired patients.
+- It manages the game's current state and game-over conditions.
 
-- Continued testing patient classification, queue operations, and priority validation.
-- Added controller tests through `MainMenuTest`.
-- Added preliminary saving and loading tests through `SaveTest`.
-- Expanded testing coverage to include invalid priority values, null patients, and boundary cases.
+This separation allows the model to operate without relying on the graphical interface.
 
-### How Our Design Absorbed Change
+## Changes From Our Original Specification
 
-Our Deliverable 3 README identified **Skip and Requeue a Patient** as the proposed non-trivial change feature.
+Throughout development, our group made several changes from the original specification.
 
-The proposed feature would allow players to skip the next patient and move that patient to the back of their severity group without removing them from the waiting room.
+### Changes to Patient Validation
 
-We originally predicted that implementing this feature would affect `PatientQueue`, `MainMenu`, `GameView`, and `PatientQueueTest`.
+Originally, we planned to use a separate `ChoiceValidator` class to check patient priority values and admission decisions.
 
-However, we have not implemented this feature for Deliverable 4. We decided to prioritize completing the original MVP, including graphical interface integration and saving/loading functionality.
+As development continued, we moved admission scoring and validation responsibilities into the `Patient` class. The final implementation uses `Patient.classifyPatient()` and `Patient.validateScore()` to determine how a patient's criticality relates to the player's decision.
 
-Skip/requeue remains one of our stretch goals.
+This change made it easier for the controller to work directly with patient information when calculating scores.
 
-The following table compares our Deliverable 3 predictions with our current implementation.
+### Changes to Patient Priority
 
-| Class | D3 Prediction | D4 Outcome |
-|---|---|---|
-| `PatientQueue` | Add `requeueNextPatient()` | Not yet implemented |
-| `MainMenu` | Add `skipNextPatient()` | Not yet implemented |
-| `GameView` | Add Skip button and event listener | Not yet implemented |
-| `PatientQueueTest` | Add tests for requeue behavior | Not yet implemented |
-| `Patient` | No skip-related changes expected | Updated for other MVP functionality |
-| `ChoiceValidator` | No changes expected | No skip-related changes |
-| `ScoreManager` | No changes expected | No skip-related changes |
+Our original specification represented priority using integers.
 
-Although the new feature remains unfinished, our existing design separates queue operations, controller responsibilities, and graphical interactions.
+In the final implementation, the graphical interface uses choices such as `"Deny"`, `"Admit"`, and `"PriorityAdmit"`.
 
-This separation provides a foundation for implementing skip/requeue later without requiring significant changes to unrelated classes.
+The controller then determines whether the patient should be placed into the regular queue or the priority queue.
 
-### Model-View Independence
+This required changes to how the GUI, controller, and model communicated with each other.
 
-Our model continues to operate independently of the graphical interface.
+### Changes to the GUI
 
-The `Patient`, `PatientQueue`, `ChoiceValidator`, and `ScoreManager` classes do not rely on Swing components to perform their primary responsibilities.
+Our graphical interface changed significantly from the original design.
 
-The updated `GameView` communicates with `MainMenu` to perform gameplay actions.
+We expanded the interface to display three main areas:
 
-For example, when a player selects an admission decision:
+- Incoming patient information and admission decisions.
+- The waiting list and information about selected patients.
+- The patient currently receiving treatment and available treatment options.
 
-1. `GameView` receives the player's selection.
-2. The controller processes the decision through `MainMenu`.
-3. The appropriate model methods update scoring and patient placement.
-4. `GameView` refreshes its displayed score and waiting queue.
+We also added event listeners, score updates, and automatic patient expiration checks.
 
-This allows the model to remain separate from the graphical interface.
+These changes made the interface easier to use and supported additional gameplay features.
 
-The view does maintain a `DefaultListModel` to display patients, but this list is rebuilt using the current queue information whenever `refreshView()` executes.
+## D4 Change Feature: Patient Expiration Timer
 
-Consequently, the displayed list is intended to reflect the model rather than act as a separate source of game state.
+Our Deliverable 4 change feature is the **Patient Expiration Timer**.
 
-One area that could be improved is how `GameView` accesses queue information. Currently, the view retrieves the queue through `MainMenu` and calls `getPatientsInServiceOrder()`.
+This feature introduces a time limit for patients who have been admitted into the waiting queue.
 
-A future improvement would be to provide a controller method that returns the information needed by the view without exposing the queue directly.
+### How It Works
 
-### What Changed From Our D3 Plan?
+1. Each patient has a time limit determined by their criticality.
+2. When a patient enters the waiting queue, `MainMenu` records their admission time.
+3. `MainMenu.checkTimeExpired()` checks how long each patient has been waiting.
+4. When a patient's time expires, the patient is removed from the queue.
+5. `GameView` uses a Swing timer to check for expired patients every second.
+6. When a patient expires, the waiting list refreshes and a message appears in the interface.
 
-Our Deliverable 3 Next Steps identified several priorities for Deliverable 4.
+### Why We Chose This Feature
 
-Some of these have progressed as planned, while others remain incomplete.
+Our original Deliverable 3 proposal identified **Skip and Requeue a Patient** as our planned change feature.
 
-**Completed or partially implemented:**
+However, we decided to implement the patient expiration timer instead because we felt it would make the emergency-room simulation more realistic and challenging.
 
-- Expanded the graphical interface.
-- Connected several GUI event listeners to controller methods.
-- Implemented patient admission buttons.
-- Added functionality for updating the score display.
-- Added functionality for refreshing the waiting queue.
-- Added preliminary saving and loading functionality.
-- Added additional unit tests.
+The timer introduces urgency by requiring players to admit and treat patients before their time expires.
 
-**Changes from our original plan:**
+### How the Feature Affected Our Design
 
-- We prioritized completing existing MVP functionality before implementing skip/requeue.
-- Saving/loading remains part of our MVP rather than replacing the proposed change feature.
-- Some methods and test cases were added to support the expanded interface and persistence functionality.
-- Additional testing and error handling are still required before the complete gameplay sequence can be considered reliable.
+Adding the patient expiration timer required changes across multiple classes:
 
-### What Does Not Work Yet?
+| Class | Changes |
+|---|---|
+| `Patient.java` | Stores each patient's time limit and provides `getTime()`. |
+| `MainMenu.java` | Records admission times, checks for expired patients, and removes them from the queue. |
+| `PatientQueue.java` | Supports removing a specific patient when their time expires. |
+| `GameView.java` | Uses a Swing timer to check for expired patients and refresh the interface. |
 
-Several features and issues remain unresolved.
+This feature helped us understand why separation of concerns is important.
 
-- Skip/requeue has not yet been implemented.
-- Saving/loading has not been fully connected to the controller and graphical interface.
-- The treatment button currently generates another patient instead of calling the existing treatment method.
-- Some patient generation and missing-file cases may still cause errors.
-- Some invalid-input cases require additional handling and testing.
-- The priority-admission strings are inconsistent between parts of the program.
-- The current `GameView` and model files have different package declarations that need to be reconciled.
-- The complete test suite has not yet been verified as passing.
-- `ScoreManagerTest.java` has not yet been implemented.
+Instead of placing all the timer functionality inside the GUI, we kept the main expiration logic in the controller and used the view to display the results.
 
-These issues will be prioritized as we prepare the final version of the project.
+If we redesigned the program, we would consider separating time tracking into its own class to make the functionality easier to test and modify.
 
-### Design Improvements for Future Features
+## MVP and Stretch Goals
 
-One improvement that would make future features easier to implement is creating a clearer interface between `MainMenu` and the model.
+### MVP Features
 
-Currently, `GameView` retrieves the queue through the controller to display patient information.
-
-Providing controller methods that return only the information needed by the GUI would reduce direct dependencies between the view and individual model classes.
-
-We could also standardize the representation of patient admission categories to eliminate inconsistencies between `"Priority Admit"` and `"PriorityAdmit"`.
-
-These changes would make additional features, such as skip/requeue, easier to implement and test without requiring changes throughout the application.
-
-## Next Steps
-
-### Remaining Features for the Final Build
-
-For the final version of The Waiting Game, our team plans to complete the following tasks in order:
-
-1. Resolve remaining compilation and package compatibility issues.
-2. Finish connecting the treatment functionality to the graphical interface.
-3. Complete saving and loading functionality and integrate it into the controller and view.
-4. Improve error handling for patient generation and invalid inputs.
-5. Verify that queue operations, scoring, and patient classification work consistently.
-6. Expand JUnit testing and resolve any failing tests.
-7. Test the complete gameplay sequence through the graphical interface.
-8. Prepare and rehearse our final demonstration.
-
-Our primary goal is to complete and stabilize the MVP before adding additional functionality.
-
-### Stretch Goals
-
-**Committed MVP functionality:**
+Our planned MVP includes:
 
 - Patient generation and classification.
 - Patient admission decisions.
-- Priority-based waiting queue.
-- Patient treatment.
-- Scoring.
+- Regular and priority waiting queues.
+- Admission scoring.
+- Patient treatment selection.
+- Treatment scoring.
 - Saving and loading game information.
 - Graphical interface integration.
 
-**Stretch goal retained for consideration:**
+The `Save` class includes saving and loading methods. However, saving and loading through the graphical interface has not been verified in the provided final code.
 
-- **Skip and Requeue a Patient:** Allow players to move the next patient to the back of their severity group without changing their criticality or score.
+### Stretch Goals
 
-**Deferred stretch goals:**
+**Unfinished stretch goals:**
 
-- More complex illness and symptom generation.
-- Additional patient information and expanded gameplay mechanics.
+- Skip and requeue a patient.
+- Additional department queues.
 
-We will focus on completing the MVP before deciding whether sufficient time remains to implement additional stretch features.
+We decided to focus on completing the main gameplay features and implementing the patient expiration timer rather than adding these additional features.
 
-### Three-Minute Demonstration Plan
+The patient expiration timer is classified as our D4 change feature rather than a separate stretch goal.
 
-For our final presentation, we plan to demonstrate the core gameplay sequence and the interaction between our graphical interface and model.
+## Testing and Error Handling
 
-| Time | Demonstration |
-|---|---|
-| 0:00–0:30 | Launch the game and introduce the patient triage interface. |
-| 0:30–1:00 | Display an arriving patient's information and explain the available admission choices. |
-| 1:00–1:30 | Make several admission decisions and demonstrate changes to the score and waiting queue. |
-| 1:30–2:00 | Treat a patient and demonstrate how the queue updates. |
-| 2:00–2:30 | Demonstrate saving and loading the game once this functionality is complete. |
-| 2:30–2:50 | Demonstrate an invalid-input or empty-queue case without crashing. |
-| 2:50–3:00 | Summarize the project's design, testing, and remaining limitations. |
+Throughout development, we created JUnit tests to check individual classes and their behavior.
 
-This is our planned demonstration for the final build. Any features that remain incomplete will be excluded from the live demonstration and identified as limitations.
+Our tests cover several areas of the program:
 
-If skip/requeue is completed, we will incorporate it into the demonstration.
+- Patient generation and classification.
+- Patient admission and scoring logic.
+- Queue operations and priority ordering.
+- Validation of normal, boundary, and invalid inputs.
+- Controller behavior.
+- Saving and loading methods.
 
-### Team Responsibilities
+We also included error handling in the program.
 
-| Team Member | Responsibilities |
-|---|---|
-| Tyler Berry | Continue improving patient generation, error handling, and patient-related testing. |
-| Caroline Collier | Complete controller integration, treatment functionality, and scoring interactions. |
-| Megha Dabbeeru | Continue developing the graphical interface, queue functionality, and associated testing. |
-| Essan Salem | Verify validation logic, expand validation tests, and help identify invalid-input issues. |
-| Entire Team | Complete integration testing, resolve outstanding problems, update documentation, and prepare the final demonstration. |
+For example:
 
-## Attribution
+- The queue handles empty dequeue and peek operations by returning `null`.
+- Queue insertion methods ignore null patients.
+- The controller checks for null patients before performing certain operations.
+- The controller prevents certain actions after the game has ended.
+- The `Patient` class provides default patient information if the data file cannot be opened.
+
+The code includes patient expiration logic, but the tests reviewed do not include a dedicated test for `MainMenu.checkTimeExpired()`.
+
+The final JUnit suite should be run against the submitted version of the project to confirm that all tests pass.
+
+## What We Learned About Separation of Concerns
+
+At the beginning of the project, our understanding of separation of concerns was mainly about dividing responsibilities between different classes.
+
+As development continued, we learned that separating responsibilities also means carefully managing how classes communicate with each other.
+
+For example, keeping patient information and queue operations separate from the GUI allowed us to develop and test those classes without needing the entire application to run.
+
+However, MVC also created challenges when connecting the different classes together.
+
+Changes to method signatures, priority representations, and patient information sometimes required updates in other classes.
+
+The patient expiration timer showed us how a new feature can affect multiple parts of the program.
+
+If we started over, we would establish clearer method signatures and class responsibilities earlier to make integration and future changes easier.
+
+## Final Attribution
+
+The following table lists the team members responsible for each class and test file and their contributions.
 
 | Class / Test File | Contributor | Contribution |
 |---|---|---|
-| `Patient.java` | Tyler | Patient implementation, generation, and revisions |
-| `PatientTest.java` | Tyler | Patient unit testing |
-| `PatientQueue.java` | Megha | Queue implementation and ordering logic |
-| `PatientQueueTest.java` | Megha | Queue unit testing |
-| `Node.java` | Megha | Linked-node implementation |
-| `ChoiceValidator.java` | Essan | Validation implementation |
-| `ChoiceValidatorTest.java` | Essan | Validation unit testing |
-| `MainMenu.java` | Caroline | Controller implementation |
-| `MainMenuTest.java` | Caroline | Controller unit testing |
-| `ScoreManager.java` | Megha | Scoring implementation |
-| `GameView.java` | Megha | GUI implementation and event listeners |
-| `Save.java` | Tyler | Saving and loading implementation |
-| `SaveTest.java` | Tyler | Saving and loading tests |
+| `Patient.java` | Tyler Berry | Implemented and revised patient generation, classification, treatment options, and patient information. |
+| `PatientTest.java` | Tyler Berry | Created unit tests for patient generation, classification, and scoring behavior. |
+| `PatientQueue.java` | Megha Dabbeeru | Implemented and revised the linked waiting queue and priority operations. |
+| `PatientQueueTest.java` | Megha Dabbeeru | Created tests for queue behavior, ordering, and edge cases. |
+| `Node.java` | Megha Dabbeeru | Implemented the linked-node structure used by the queue. |
+| `ChoiceValidator.java` | Essan Salem | Logic moved to the Patient class. Developed the original validation logic for patient criticality and priority decisions. |
+| `ChoiceValidatorTest.java` | Essan Salem | Logic moved to the PatientTest class. Created validation tests covering normal inputs, boundary values, and invalid inputs. |
+| `MainMenu.java` | Caroline Collier | Implemented the controller, game-state management, admission handling, treatment coordination, and timer tracking. |
+| `MainMenuTest.java` | Caroline Collier | Created unit tests for controller behavior and game operations. |
+| `ScoreManager.java` | Megha Dabbeeru | Implemented score tracking and score updates. |
+| `GameView.java` | Megha Dabbeeru | Developed the Swing graphical interface, event listeners, and display updates. |
+| `Save.java` | Tyler Berry | Implemented methods for saving and loading game information. |
+| `SaveTest.java` | Tyler Berry | Created preliminary tests for saving and loading functionality. |
 
-## GenAI Usage
-Our team used GenAI to assist with understanding class responsibilities, designing validation logic, creating and reviewing test cases, and evaluating our implementation against the project specification. We also used GenAI to review how a proposed skip/requeue feature would affect the model, controller, and view.
+## GenAI Usage Since Deliverable 4
 
+Our group continued using GenAI throughout the final stage of development.
+
+Since Deliverable 4, we used GenAI to:
+
+- Review project requirements and identify areas that needed improvement.
+- Compare our implementation against the deliverable rubrics.
+- Help understand errors and compatibility issues between classes.
+- Review test cases and identify additional edge cases.
+- Assist with organizing and revising our final README and presentation.
+
+Earlier in the semester, we primarily used GenAI to understand instructions and brainstorm implementation ideas.
+
+As we progressed through the three projects, we became more specific with our prompts and used GenAI more for reviewing code, testing, and troubleshooting.
+
+One important lesson was that GenAI suggestions do not always match our existing code. We learned that generated solutions need to be checked carefully before being implemented.
+
+Overall, GenAI helped us improve our development process, especially when reviewing tests and understanding unfamiliar programming concepts.
+
+## Individual Reflections
+
+Individual writeups are stored in the repository's `writeups/` folder.
+
+## Final Submission
+
+Our final submission includes:
+
+- Java source code.
+- JUnit test files.
+- Final `README.md`.
+- Individual reflections in the `writeups/` folder.
+- A presentation slide deck submitted to Canvas.
