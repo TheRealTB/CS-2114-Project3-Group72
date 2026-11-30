@@ -150,7 +150,7 @@ public class GameView
         String patientFirstName = patientToTreat.getFirstName();
         String patientLastName = patientToTreat.getLastName();
         String messageToDisplay =
-            "You have treated " + patientFirstName + patientLastName;
+            "You have treated " + patientFirstName + " " + patientLastName;
         displayMessage(messageToDisplay);
     }
 

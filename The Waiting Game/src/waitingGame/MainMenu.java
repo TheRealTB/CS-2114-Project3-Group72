@@ -15,7 +15,6 @@ public class MainMenu
 {
  private ScoreManager scoreManager;
  private PatientQueue queue;
- private ChoiceValidator validator;
  private Patient currentPatient;
  private Patient patientBeingTreated;
  private HashMap<Patient, Long> admissionTimes = new HashMap<>();
@@ -28,7 +27,6 @@ public class MainMenu
  {
      scoreManager = new ScoreManager();
      queue = new PatientQueue();
-     validator = new ChoiceValidator();
 
      generatePatient();
 
@@ -99,11 +97,6 @@ public class MainMenu
      }
  }
  
- public boolean validateChoice(Patient patient, int priorityLevel)
- {
-     return validator.validateChoice(patient, priorityLevel);
- }
-
   public boolean validateTreatment(String selectedTreatment) {
      if (patientBeingTreated == null) {
          return false;

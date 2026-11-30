@@ -226,4 +226,15 @@ public class Patient {
 
         
     }
+    
+    public String disp() {
+        String s = "";
+        s += "First Name " + firstName
+            + ", Last Name " + lastName
+            + ", age " + age
+            + ", symptoms " + symptoms
+            + " treatment options: " + treatment1 + ", "
+            + treatment2 + ", " + treatment3 + ".";
+        return s;
+    }
 }
