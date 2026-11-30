@@ -51,19 +51,14 @@ public class MainMenu
  }
 
 
- public boolean addPatient(Patient patient, int priorityLevel)
+ public void addPatient(Patient patient, boolean p)
  {
-     if (!validator.validateChoice(patient, priorityLevel))
-     {
-         return false;
+     if(p) {
+         queue.priorityEnqueue(patient);
+     }else {
+         queue.enqueue(patient);
      }
-
-     boolean admitted =  queue.enqueue(patient);
-     if (admitted)
-     {
-         admissionTimes.put(patient, System.currentTimeMillis());
-     }
-     return admitted;
+     admissionTimes.put(patient, System.currentTimeMillis());
  }
 
 
