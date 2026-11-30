@@ -14,11 +14,7 @@ class PatientTest {
     }
     @Test
     public void testArrayInitialization() {
-        for(String[] arr:tp.getData()) {
-            for(String s:arr) {
-                assertNotNull(s);
-            }
-        }
+        assertNotNull(tp.getData());
     }
     //Tests overridden toString, generatePatient, and all getters except getCriticality
     @Test

@@ -29,6 +29,7 @@ public class Patient {
             //Basic CSV traversal with values saved to 2D array
             //Set the # rows to the number of rows in Patient Generator
             data = new String[1000][11];
+
             String line;
             int row = 0;
             while ((line = reader.readLine()) != null) {
