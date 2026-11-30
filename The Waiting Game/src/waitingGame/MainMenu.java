@@ -13,6 +13,7 @@ public class MainMenu
  private PatientQueue queue;
  private ChoiceValidator validator;
  private Patient currentPatient;
+ private Patient patientBeingTreated;
 
  // ----------------------------------------------------------
  /**
@@ -33,6 +34,7 @@ public class MainMenu
  {
      queue = new PatientQueue();
      scoreManager.resetScore();
+     patientBeingTreated = null;
      generatePatient();
  }
 
@@ -47,12 +49,12 @@ public class MainMenu
 
  public void addPatient(Patient patient, int priorityLevel)
  {
-//     if (!validator.validateChoice(patient, priorityLevel))
-//     {
-//         return false;
-//     }
-
-     queue.enqueue(patient);
+     if (priorityLevel > 66) {
+         queue.priorityEnqueue(patient);
+     }
+     else if(priorityLevel>33) {
+         queue.enqueue(patient);
+     }
  }
 
 
@@ -77,10 +79,30 @@ public class MainMenu
      }
  }
 
+ public void updateTreatmentScore(String selectedTreatment) {
+     if (patientBeingTreated == null) {
+         return;
+     }
+     
+     if (validateTreatment(selectedTreatment)) {
+         scoreManager.addPoints(200);
+     }
+     
+     else {
+         scoreManager.subtractPoints(100);
+     }
+ }
+ 
 
  public boolean validateChoice(Patient patient, int priorityLevel)
  {
      return validator.validateChoice(patient, priorityLevel);
+ }
+ public boolean validateTreatment(String selectedTreatment) {
+     if (patientBeingTreated == null) {
+         return false;
+     }
+     return patientBeingTreated.validateTreatment(selectedTreatment);
  }
 
 
@@ -94,6 +116,9 @@ public class MainMenu
  {
      return queue;
  }
+ public Patient getPatientBeingTreated() {
+     return patientBeingTreated;
+ }
 
 
  public void endGame()
@@ -103,7 +128,8 @@ public class MainMenu
  
  public Patient treatNextPatient()
  {
-     return queue.patientDequeue();
+     patientBeingTreated = queue.patientDequeue();
+     return patientBeingTreated;
  }
  public Patient getCurrentPatient()
  {

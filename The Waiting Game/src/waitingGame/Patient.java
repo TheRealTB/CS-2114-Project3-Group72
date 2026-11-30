@@ -16,6 +16,10 @@ public class Patient {
     private String firstName, lastName, occupation, illness, symptoms;
     private int age, criticality, time;
     private String[][] data;
+    private String treatment1;
+    private String treatment2;
+    private String treatment3;
+    private String correctTreatment;
     
     
     //Creates a new patient from Patient Generator using generatePatient
@@ -24,7 +28,7 @@ public class Patient {
             (new FileReader("Patient Generator"))) {
             //Basic CSV traversal with values saved to 2D array
             //Set the # rows to the number of rows in Patient Generator
-            data = new String[1000][7];
+            data = new String[1000][11];
             String line;
             int row = 0;
             while ((line = reader.readLine()) != null) {
@@ -46,6 +50,10 @@ public class Patient {
             this.age = 18; this.occupation = "Student";
             this.illness = "No Illness"; this.symptoms = "Aysymptomatic";
             this.criticality = 1;
+            this.treatment1 = "Rest";
+            this.treatment2 = "Medicine";
+            this.treatment3 = "Surgery";
+            this.correctTreatment = "Rest";
             this.time = 60;
         }catch(IOException e) {
             System.out.println("Unhadnled IO Exception"
@@ -55,6 +63,10 @@ public class Patient {
             this.illness = "No Illness"; this.symptoms = "Aysymptomatic";
             this.criticality = 1;
             this.time = 60;
+            this.treatment1 = "Rest";
+            this.treatment2 = "Medicine";
+            this.treatment3 = "Surgery";
+            this.correctTreatment = "Rest";
         }
         this.generatePatient();
     }
@@ -84,6 +96,13 @@ public class Patient {
         }
     }
     
+    //checks if the treatment selected is correct
+    public boolean validateTreatment(String selectedTreatment)
+    {
+        return correctTreatment.equals(
+            selectedTreatment);
+    }
+    
     //Patient info (chart style)
     //Don't edit, needed for save
     @Override
@@ -91,7 +110,11 @@ public class Patient {
         String s = "FirstName: " + this.firstName + "\nLastName: " 
             + this.lastName + "\nAge: " + this.age + "\nOccupation: " 
             + this.occupation + "\nSymptoms: " + this.symptoms 
-            + "\nIllness " + this.illness + "\nCriticality: " + this.criticality
+            + "\nIllness: " + this.illness + "\nCriticality: " + this.criticality
+            + "\nTreatment 1: " + this.treatment1
+            + "\nTreatment 2: " + this.treatment2
+            + "\nTreatment 3: " + this.treatment3
+            + "\nCorrect Treatment: " + this.correctTreatment
             + "\nTime: " + this.time;
         return s;
     }
@@ -111,7 +134,7 @@ public class Patient {
         //System.out.println("\n\nRANDOM SEED: " + randSeed);
         randSeed = randSeed.substring(2, 10);
         //System.out.printf("\n\nRandom Seed %s", randSeed);
-        for(int col = 0; col < data[0].length-2; col++) {
+        for(int col = 0; col < 5; col++) {
             int row = Integer.parseInt(randSeed.substring(col, col+2));
             //System.out.printf("\n\nRow: %d, col: %d, Data: %s\n", 
             //row, col, data[row][col]);
@@ -124,10 +147,20 @@ public class Patient {
                     this.occupation = data[row][col+1];
                     break;
                 case 4: this.illness = data[row][col];
-                    this.symptoms = data[row][data[row].length-2];
-                    this.criticality = Integer.parseInt
-                        (data[row][data[row].length-1]);
-                    this.time = (int)(6000/Math.sqrt(criticality));
+                this.symptoms = data[row][5];
+                this.criticality =
+                    Integer.parseInt(data[row][6]);
+
+                // treatment options
+                this.treatment1 = data[row][7];
+                this.treatment2 = data[row][8];
+                this.treatment3 = data[row][9];
+
+                // correct answer
+                this.correctTreatment = data[row][10];
+                this.time =
+                    (int)(6000 / Math.sqrt(criticality));
+
                     break;
             }
         }
@@ -161,15 +194,33 @@ public class Patient {
     public int getTime() {
         return time;
     }
+    public String getTreatment1(){
+        return treatment1;
+    }
+    public String getTreatment2(){
+        return treatment2;
+    }
+    public String getTreatment3(){
+        return treatment3;
+    }
+    public String getCorrectTreatment(){
+        return correctTreatment;
+    }
+
     
     public void setPatient(String[] params) {
         this.firstName = params[0];
         this.lastName = params[1];
         this.age = Integer.parseInt(params[2]);
         this.occupation = params[3];
-        this.illness = params[4];
-        this.symptoms = params[5];
+        this.symptoms = params[4];
+        this.illness = params[5];
         this.criticality = Integer.parseInt(params[6]);
-        this.time = Integer.parseInt(params[7]);
+        this.treatment1 = params[7];
+        this.treatment2 = params[8];
+        this.treatment3 = params[9];
+        this.correctTreatment = params[10];
+
+        this.time = Integer.parseInt(params[11]);
     }
 }
