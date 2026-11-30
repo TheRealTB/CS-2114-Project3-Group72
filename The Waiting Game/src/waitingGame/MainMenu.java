@@ -1,5 +1,9 @@
 package waitingGame;
 
+
+import java.util.*;
+
+
 //-------------------------------------------------------------------------
 /**
 * Controller of the game that communicates between view and model
@@ -13,7 +17,7 @@ public class MainMenu
  private PatientQueue queue;
  private ChoiceValidator validator;
  private Patient currentPatient;
- private Patient patientBeingTreated;
+ private HashMap<Patient, Long> admissionTimes = new HashMap<>();
 
  // ----------------------------------------------------------
  /**
@@ -34,7 +38,7 @@ public class MainMenu
  {
      queue = new PatientQueue();
      scoreManager.resetScore();
-     patientBeingTreated = null;
+     admissionTimes.clear();
      generatePatient();
  }
 
@@ -47,14 +51,19 @@ public class MainMenu
  }
 
 
- public void addPatient(Patient patient, int priorityLevel)
+ public boolean addPatient(Patient patient, int priorityLevel)
  {
-     if (priorityLevel > 66) {
-         queue.priorityEnqueue(patient);
+     if (!validator.validateChoice(patient, priorityLevel))
+     {
+         return false;
      }
-     else if(priorityLevel>33) {
-         queue.enqueue(patient);
+
+     boolean admitted =  queue.enqueue(patient);
+     if (admitted)
+     {
+         admissionTimes.put(patient, System.currentTimeMillis());
      }
+     return admitted;
  }
 
 
@@ -79,30 +88,10 @@ public class MainMenu
      }
  }
 
- public void updateTreatmentScore(String selectedTreatment) {
-     if (patientBeingTreated == null) {
-         return;
-     }
-     
-     if (validateTreatment(selectedTreatment)) {
-         scoreManager.addPoints(200);
-     }
-     
-     else {
-         scoreManager.subtractPoints(100);
-     }
- }
- 
 
  public boolean validateChoice(Patient patient, int priorityLevel)
  {
      return validator.validateChoice(patient, priorityLevel);
- }
- public boolean validateTreatment(String selectedTreatment) {
-     if (patientBeingTreated == null) {
-         return false;
-     }
-     return patientBeingTreated.validateTreatment(selectedTreatment);
  }
 
 
@@ -116,9 +105,6 @@ public class MainMenu
  {
      return queue;
  }
- public Patient getPatientBeingTreated() {
-     return patientBeingTreated;
- }
 
 
  public void endGame()
@@ -128,12 +114,43 @@ public class MainMenu
  
  public Patient treatNextPatient()
  {
-     patientBeingTreated = queue.patientDequeue();
-     return patientBeingTreated;
+     Patient patient = queue.patientDequeue();
+     admissionTimes.remove(patient);
+     return patient;
  }
  public Patient getCurrentPatient()
  {
      return currentPatient;
  }
 
+ public ArrayList<Patient> checkTimeExpired()
+ {
+     ArrayList<Patient> toReturn = new ArrayList<>();
+     long currentTime = System.currentTimeMillis();
+
+     Iterator<Map.Entry<Patient, Long>> iterator =
+         admissionTimes.entrySet().iterator();
+
+     while (iterator.hasNext())
+     {
+         Map.Entry<Patient, Long> entry = iterator.next();
+         Patient p = entry.getKey();
+
+         long elapsedMillis = currentTime - entry.getValue();
+         long timeLimitMillis = p.getTime() * 1000L;
+         System.out.printf("%s %s has %.1f seconds left%n",
+             p.getFirstName(),
+             p.getLastName(),
+             Math.max(0L, timeLimitMillis - elapsedMillis) / 1000.0);
+         if (elapsedMillis >= timeLimitMillis)
+         {
+             toReturn.add(p);
+             System.out.println("Time expired for " + p.getFirstName()
+             + " " + p.getLastName());
+             iterator.remove();
+         }
+     }
+
+     return toReturn;
+ }
 }
