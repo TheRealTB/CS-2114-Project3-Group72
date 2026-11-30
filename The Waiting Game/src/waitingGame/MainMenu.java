@@ -17,6 +17,7 @@ public class MainMenu
  private PatientQueue queue;
  private ChoiceValidator validator;
  private Patient currentPatient;
+ private Patient patientBeingTreated;
  private HashMap<Patient, Long> admissionTimes = new HashMap<>();
 
  // ----------------------------------------------------------
@@ -38,6 +39,7 @@ public class MainMenu
  {
      queue = new PatientQueue();
      scoreManager.resetScore();
+     patientBeingTreated = null;
      admissionTimes.clear();
      generatePatient();
  }
@@ -88,11 +90,31 @@ public class MainMenu
      }
  }
 
-
+  public void updateTreatmentScore(String selectedTreatment) {
+     if (patientBeingTreated == null) {
+         return;
+     }
+     
+     if (validateTreatment(selectedTreatment)) {
+         scoreManager.addPoints(200);
+     }
+     
+     else {
+         scoreManager.subtractPoints(100);
+     }
+ }
+ 
  public boolean validateChoice(Patient patient, int priorityLevel)
  {
      return validator.validateChoice(patient, priorityLevel);
  }
+
+  public boolean validateTreatment(String selectedTreatment) {
+     if (patientBeingTreated == null) {
+         return false;
+     }
+     return patientBeingTreated.validateTreatment(selectedTreatment);
+  }
 
 
  public int getScore()
@@ -104,6 +126,10 @@ public class MainMenu
  public PatientQueue getPatients()
  {
      return queue;
+ }
+
+  public Patient getPatientBeingTreated() {
+     return patientBeingTreated;
  }
 
 
