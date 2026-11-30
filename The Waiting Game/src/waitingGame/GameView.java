@@ -1,16 +1,9 @@
 package waitingGame;
 
-import javax.swing.DefaultListModel;
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JList;
-import javax.swing.JTextArea;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.GridLayout;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
+import javax.swing.*;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import java.awt.event.ActionEvent;
@@ -211,6 +204,14 @@ public class GameView
         treatment2Button.setEnabled(treating2);
         treatment3Button.setEnabled(treating2);
         treatNextButton.setEnabled(!treating2);
+        
+        if (game.isGameOver())
+        {
+            JOptionPane.showMessageDialog(
+                window,
+                "GAME OVER! Score below -1000."
+            );
+        }
     }
 
 
@@ -347,7 +348,7 @@ public class GameView
 
         displayPatientDetails(game.generatePatient(), patientDetails);
         refreshView();
-        displayMessage("Score change: " + change);
+        displayMessage("  Score change: " + change);
     }
 
 
@@ -417,7 +418,7 @@ public class GameView
             }
         });
 
-        patientTimer.start();
-    }
+        patientTimer.start();}
+    
 
 }
