@@ -1,7 +1,6 @@
 package waitingGame;
 
 import javax.swing.DefaultListModel;
-
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -16,6 +15,7 @@ import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.StringJoiner;
 
 public class GameView
 {
@@ -32,6 +32,9 @@ public class GameView
     private JButton denyPatientButton;
     private JButton admitPatientNButton;
     private JButton admitPatientPButton;
+    private JButton treatment1Button;
+    private JButton treatment2Button;
+    private JButton treatment3Button;
 
     // ~ Constructors ..........................................................
     public GameView(MainMenu game)
@@ -41,6 +44,7 @@ public class GameView
         registerListeners();
         refreshView();
         displayPatientDetails(game.getCurrentPatient());
+        startPatientTimer();
     }
 
 
@@ -60,12 +64,15 @@ public class GameView
         admitPatientNButton =
             new JButton("Click to admit non priority patient");
         admitPatientPButton = new JButton("Click to admit Priority Patient");
+        treatment1Button = new JButton("Treatment 1");
+        treatment2Button = new JButton("Treatment 2");
+        treatment3Button = new JButton("Treatment 3");
 
         JPanel mainPanel = new JPanel(new GridLayout(1, 2));
         mainPanel.add(new JScrollPane(patientList));
         mainPanel.add(new JScrollPane(patientDetails));
 
-        JPanel bottomPanel = new JPanel();
+        JPanel bottomPanel = new JPanel(new GridLayout(2, 0, 5, 5));
         bottomPanel.add(scoreLabel);
         bottomPanel.add(messageLabel);
         bottomPanel.add(treatNextButton);
@@ -73,6 +80,9 @@ public class GameView
         bottomPanel.add(denyPatientButton);
         bottomPanel.add(admitPatientNButton);
         bottomPanel.add(admitPatientPButton);
+        bottomPanel.add(treatment1Button);
+        bottomPanel.add(treatment2Button);
+        bottomPanel.add(treatment3Button);
 
         window.add(mainPanel, BorderLayout.CENTER);
         window.add(bottomPanel, BorderLayout.SOUTH);
@@ -98,7 +108,6 @@ public class GameView
         String patientOccupation = patient.getOccupation();
         String patientIllness = patient.getIllness();
         String patientSymptoms = patient.getSymptoms();
-        int patientCriticality = patient.getCriticality();
         patientDetails.setText(
             "Name: " + patientName + " " + patient.getLastName() + "\n"
                 + "Age: " + patientAge + "\n" + "Occupation: "
@@ -196,6 +205,27 @@ public class GameView
                 handleChoice("PriorityAdmit");
             }
         });
+        treatment1Button.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent event)
+            {
+                handleTreatmentChoice("treatment1");
+            }
+        });
+        treatment2Button.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent event)
+            {
+                handleTreatmentChoice("treatment2");
+            }
+        });
+        treatment3Button.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent event)
+            {
+                handleTreatmentChoice("treatment3");
+            }
+        });
 
     }
 
@@ -237,15 +267,12 @@ public class GameView
         String newScoreInput = String.valueOf(newScore);
 
         boolean addedPatient = false;
-        if (choice.equals("Admit"))
+        if (choice.equals("Admit") || choice.equals("PriorityAdmit"))
         {
-            game.addPatient(game.getCurrentPatient(),false);
-            addedPatient = true;
+            addedPatient = game.addPatient(
+                game.getCurrentPatient(),
+                game.getCurrentPatient().getCriticality());
 
-        }
-        if(choice.equals("PriorityAdmit")) {
-            game.addPatient(game.getCurrentPatient(), true);
-            addedPatient = true;
         }
         refreshView();
         scoreLabel.setText(newScoreInput);
@@ -254,9 +281,17 @@ public class GameView
         if (addedPatient)
         {
             displayMessage("Added to waitlist.");
-        }else{
+        }
+        else if (choice.equals("Admit") || choice.equals("PriorityAdmit"))
+        {
             displayMessage("Admission rejected.");
         }
+    }
+
+
+    private void handleTreatmentChoice(String choice)
+    {
+        game.updateTreatmentScore(choice);
     }
 
 
@@ -271,6 +306,26 @@ public class GameView
                 view.showWindow();
             }
         });
+    }
+
+
+    private void startPatientTimer()
+    {
+        javax.swing.Timer patientTimer = new javax.swing.Timer(1000, event -> {
+            StringJoiner names = new StringJoiner(", ");
+
+            for (Patient patient : game.checkTimeExpired())
+            {
+                names.add(patient.getFirstName() + " " + patient.getLastName());
+            }
+
+            if (names.length() > 0)
+            {
+                displayMessage("Time ran out for " + names + ".");
+            }
+        });
+
+        patientTimer.start();
     }
 
 }
